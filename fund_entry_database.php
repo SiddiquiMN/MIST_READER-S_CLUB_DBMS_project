@@ -1,30 +1,30 @@
-<!DOCTYPE html>
-<html>
-  <body>
+<?php
+require_once __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/includes/db.php';
 
-    <?php
-$conn=oci_connect("DBMS_PROJECT","1234","localhost/XE");
-if (!$conn) {
-	$e = oci_error();
-	trigger_error(htmlentities($e['message'], ENT_QUOTES), E_USER_ERROR);
-}
+mrc_require_admin();
 
-if(isset($_POST['HIT']))
-{	 
-	$Amount = $_POST['Amount'];
-    $Source = $_POST['Source'];
-    $TDate = $_POST['Transaction_Date'];
-    
-	$query = oci_parse($conn,"INSERT INTO Fund(Fund_ID, Amount,Source,Transaction_Date) 
-	values (Fund_Sequence.NEXTVAL,'$Amount','$Source', to_date('".$TDate."','YYYY-MM-DD'))");
-	$result = oci_execute($query);
-    if ($result) {
-		echo "<script> alert('Data Added Succesful');window.location='fund_entry.php'</script>"; 
-		exit();
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['HIT'])) {
+    $Amount = trim($_POST['Amount'] ?? '');
+    $Source = trim($_POST['Source'] ?? '');
+    $TDate = trim($_POST['Transaction_Date'] ?? '');
+
+    if ($Source === '' || $Amount === '' || $TDate === '' || !is_numeric($Amount) || (float)$Amount <= 0) {
+        echo "<script>alert('Please fill in valid Source, Amount, and Transaction Date.');window.location='fund_entry.php';</script>";
+        exit();
     }
-	/* ----->entry for Fund <------- */
 
+    $pdo = mrc_db();
+    $stmt = $pdo->prepare('INSERT INTO Fund (Amount, Source, Transaction_Date) VALUES (:amt, :src, :tdate)');
+    $stmt->execute([
+        ':amt' => (float)$Amount,
+        ':src' => $Source,
+        ':tdate' => $TDate,
+    ]);
+
+    echo "<script>alert('Fund Entry Added Successfully!');window.location='View_fund.php';</script>";
+    exit();
 }
-?>
-  </body>
-</html>
+
+header('Location: fund_entry.php');
+exit();

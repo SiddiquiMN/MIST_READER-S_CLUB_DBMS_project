@@ -1,178 +1,75 @@
-<!DOCTYPE html>
-<html lang="en">
+<?php
+require_once __DIR__ . '/includes/layout.php';
 
-<head>
-  <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-
-  <title>MIST READER'S CLUB</title>
-  <meta content="" name="description">
-  <meta content="" name="keywords">
-
-  <!-- Favicons -->
-  <link href="assets/img/favicon.png" rel="icon">
-  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
-
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
-
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/animate.css/animate.min.css" rel="stylesheet">
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/remixicon/remixicon.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-
-  <!-- Template Main CSS File -->
-  <link href="assets/css/style.css" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style1.css">
-
-  <!-- =======================================================
-  * Template Name: Selecao - v4.7.0
-  * Template URL: https://bootstrapmade.com/selecao-bootstrap-template/
-  * Author: BootstrapMade.com
-  * License: https://bootstrapmade.com/license/
-  ======================================================== -->
-  
-</head>
-
-<body>
-
-  <!-- ======= Header ======= -->
-  <header id="header" class="fixed-top d-flex align-items-center">
-    <div class="container d-flex align-items-center justify-content-between">
-
-      <div class="logo">
-        <img src="assets/img/MIST_Logo.png" alt="MIST_Logo" style="height: 200PX; width: 50PX;">
-        <h1><a href="index.php">MIST Reader's Club</a></h1>
-        <!-- Uncomment below if you prefer to use an image logo -->
-        <!-- <a href="index.php"><img src="assets/img/logo.png" alt="" class="img-fluid"></a>-->
+mrc_render_head("Member Registration - MIST Reader's Club");
+mrc_render_navbar('public', 'register');
+?>
+<main class="mrc-main">
+  <div class="container">
+    <div class="mrc-card mrc-form-card">
+      <div class="mrc-card-header">
+        <div>
+          <h1 class="mrc-card-title fs-5">Member Registration Form</h1>
+          <p class="text-muted small mb-0">Register as a student member to borrow books from the club library.</p>
+        </div>
       </div>
-    
-
-      <nav id="navbar" class="navbar">
-        <ul>
-          <li><a class="nav-link scrollto active" href="index.php">Home</a></li>
-          <li><a class="nav-link scrollto" href="Member Reg.php">Member Registration</a></li>
-          <li><a class="nav-link scrollto" href="panel_member.php">Panel Members</a></li>
-          <li><a class="nav-link scrollto " href="Event.php">Events</a></li>
-          <li><a class="nav-link scrollto" href="Gallery.php">Gallery</a></li>
-          <li><a class="nav-link scrollto" href="Contact.php">Contact</a></li>
-          <li><a class="nav-link scrollto" href="About.php">About</a></li>
-          <li class="dropdown"><a href="#"><span>Log In</span> <i class="bi bi-chevron-down"></i></a>
-            <ul>
-              <li><a href="Admin.php">Admin Log In</a></li>
-              <li><a href="Student.php">Student Log In</a></li>
-            </ul>
-        </ul>
-        <i class="bi bi-list mobile-nav-toggle"></i>
-      </nav><!-- .navbar -->
-
-    </div>
-  </header><!-- End Header -->
-
-  
-
- 
-
-  <main id="main" style="margin-top: 157px;">
-  
-    <form method="post" action="form.php" style="padding:50px;">
-      
-      <div class="row">
-            <h1 style="text-align: center; color: black; margin-bottom: 34px !important;">Member Registration Form</h1>
-            <div class="col">
-                <input type="number" name="ID" id="ID"class="form-control" placeholder="ID" aria-label="ID">
+      <div class="mrc-card-body">
+        <form method="post" action="form.php">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="ID" class="form-label">Student ID</label>
+              <input type="text" name="ID" id="ID" class="form-control" placeholder="e.g. 202214099" required>
             </div>
-            <div class="col">
-                <input type="text" name="Name"class="form-control" placeholder="Name" aria-label="Name">
+            <div class="col-md-6">
+              <label for="Name" class="form-label">Full Name</label>
+              <input type="text" name="Name" id="Name" class="form-control" placeholder="Enter your name" required>
             </div>
-        </div>
-        <br> <br>
-        <div class="row">
-            <div class="col">
-                <input type="text" name="Department"class="form-control" placeholder="Department" aria-label="Department">
+            <div class="col-md-6">
+              <label for="Department" class="form-label">Department</label>
+              <input type="text" name="Department" id="Department" class="form-control" placeholder="e.g. CSE" required>
             </div>
-            <div class="col">
-                <input type="text" name="Level"class="form-control" placeholder="Level" aria-label="Level">
+            <div class="col-md-6">
+              <label for="Level" class="form-label">Level</label>
+              <input type="number" min="1" max="4" name="Level" id="Level" class="form-control" placeholder="1 - 4" required>
             </div>
-        </div>
+            <div class="col-md-6">
+              <label for="Gender" class="form-label">Gender</label>
+              <select name="Gender" id="Gender" class="form-select" required>
+                <option value="" disabled selected>Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label for="DOB" class="form-label">Date of Birth</label>
+              <input type="date" name="DOB" id="DOB" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+              <label for="Email" class="form-label">Email</label>
+              <input type="email" name="Email" id="Email" class="form-control" placeholder="you@example.com" required>
+            </div>
+            <div class="col-md-6">
+              <label for="Number" class="form-label">Phone Number</label>
+              <input type="text" name="Phone" id="Number" class="form-control" placeholder="e.g. 01712345678" required>
+            </div>
+            <div class="col-md-6">
+              <label for="Username" class="form-label">Username</label>
+              <input type="text" name="Username" id="Username" class="form-control" placeholder="Choose a username" required>
+            </div>
+            <div class="col-md-6">
+              <label for="Password" class="form-label">Password</label>
+              <input type="password" name="Password" id="Password" class="form-control" placeholder="Create a password" required>
+            </div>
+          </div>
 
-        <br> <br>
-        <div class="row">
-            <div class="col">
-                <input type="text" name="Gender" class="form-control" placeholder="Gender" aria-label="Gender">
-            </div>
-            <div class="col">
-                <input type="date" name="DOB"class="form-control" placeholder="Date of Birth" aria-label="Date of Birth">
-            </div>
-        </div>
-
-        <br> <br>
-        <div class="row">
-            <div class="col">
-                <input type="email" name="Email" class="form-control" placeholder="Email" aria-label="Email">
-            </div>
-            <div class="col">
-                <input type="text" name="Username"class="form-control" placeholder="Username" aria-label="Username">
-            </div>
-        </div>
-
-        <br> <br>
-        <div class="row">
-            <div class="col">
-                <input type="password" name="Password"class="form-control" placeholder="Password" aria-label="Password">
-            </div>
-            <div class="col">
-                <input type="number" name="Phone" id="Number"class="form-control" placeholder="Phone Number" aria-label="Phone Number">
-            </div>
-        </div>
-
-        <br> <br>
-
-        <div class="row1" style="margin-bottom: 0px;">
-            <button class="button1" name="save"type="submit" class="btn btn-primary">Submit</button>
-        </div>
-
-    </form>  
- 
-
-  </main>
-
-  <!-- ======= Footer ======= -->
-  <footer id="footer">
-    <div class="container">
-      <h3>MIST READERS CLUB</h3>
-      <p>READ MORE BOOKS,WIDEN YOUR KNOWLEDGE</p>
-      <div class="copyright">
-        &copy; Copyright <strong><span>MIST READERS CLUB</span></strong>. All Rights Reserved
+          <div class="d-flex justify-content-end gap-2 mt-4">
+            <a href="Student.php" class="btn btn-outline-secondary">Already a Member?</a>
+            <button class="btn btn-mrc px-4" name="save" type="submit">Submit Registration</button>
+          </div>
+        </form>
       </div>
-      <div class="credits">
-        <!-- All the links in the footer should remain intact. -->
-        <!-- You can delete the links only if you purchased the pro version. -->
-        <!-- Licensing information: https://bootstrapmade.com/license/ -->
-        <!-- Purchase the pro version with working PHP/AJAX contact form: https://bootstrapmade.com/selecao-bootstrap-template/ -->
-        Designed by <a href="#">MIST CSE DEPARTMENT</a>
-      <!--</div>
     </div>
-  </footer><!-- End Footer -->
-
-  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
-
-  <!-- Vendor JS Files -->
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
-
-  <!-- Template Main JS File -->
-  <script src="assets/js/main.js"></script>
-
-</body>
-
-</html>
+  </div>
+</main>
+<?php mrc_render_footer(); ?>

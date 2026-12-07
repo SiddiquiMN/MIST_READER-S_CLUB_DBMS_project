@@ -94,11 +94,7 @@
       
     </form>  
     <?php
-$conn=oci_connect("DBMS_PROJECT","1234","localhost/XE");
-if (!$conn) {
-	$e = oci_error();
-	trigger_error(htmlentities($e['message'], ENT_QUOTES), E_USER_ERROR);
-}
+require_once __DIR__ . '/includes/db.php';
 
 if(isset($_POST['Save']))
 {	 
@@ -169,7 +165,7 @@ if(isset($_POST['Save']))
         <!-- Licensing information: https://bootstrapmade.com/license/ -->
         <!-- Purchase the pro version with working PHP/AJAX contact form: https://bootstrapmade.com/selecao-bootstrap-template/ -->
         Designed by <a href="#">MIST CSE DEPARTMENT</a>
-      <!--</div>
+      </div>
     </div>
   </footer><!-- End Footer -->
 

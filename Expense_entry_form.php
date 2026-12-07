@@ -1,287 +1,116 @@
+<?php
+require_once __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/includes/db.php';
+require_once __DIR__ . '/includes/layout.php';
 
-<!--admin login er por ei page dekhte parbe -->
+mrc_require_admin();
+$pdo = mrc_db();
+$events = $pdo->query('SELECT Event_ID, Event_Name FROM Event ORDER BY Event_ID ASC')->fetchAll();
 
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-  <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-
-  <title>MIST READER'S CLUB</title>
-  <meta content="" name="description">
-  <meta content="" name="keywords">
-
-  <!-- Favicons -->
-  <link href="assets/img/favicon.png" rel="icon">
-  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
-
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
-
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/animate.css/animate.min.css" rel="stylesheet">
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/remixicon/remixicon.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
- 
-  <!-- Template Main CSS File -->
-  <link href="assets/css/style.css" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style1.css">
-
-  
-  <script>
-    /* Event expense er attribute */ 
-    function text() {
-      
-        if(document.getElementById('yescheck').checked){
-            document.getElementById('mycode').style.visibility='visible';
-        }
-        else{
-            document.getElementById('mycode').style.visibility='hidden';
-        }
-        return;
-    }
-
-    /* Book puschased er attribute */  
-    function text1() {
-
-        if(document.getElementById('yescheck1').checked){
-            document.getElementById('mycode1').style.visibility='visible';
-        }
-        else{
-            document.getElementById('mycode1').style.visibility='hidden';
-        }
-        return;
-    }
-
-    /* others er attribute */ 
-    function text2() {
-
-        if(document.getElementById('yescheck2').checked){
-            document.getElementById('mycode2').style.visibility='visible';
-        }
-        else{
-            document.getElementById('mycode2').style.visibility='hidden';
-        }
-        return;
-    }
-  </script>
-
-</head>
-
-<body>
-
-  <!-- ======= Header ======= -->
-  <header id="header" class="fixed-top d-flex align-items-center">
-    <div class="container d-flex align-items-center justify-content-between">
-
-      <div class="logo">
-        <img src="assets/img/MIST_Logo.png" alt="MIST_Logo" style="height: 200PX; width: 50PX;">
-        <h1><a href="index.php">MIST Reader's Club</a></h1>
-        <!-- Uncomment below if you prefer to use an image logo -->
-        <!-- <a href="index.php"><img src="assets/img/logo.png" alt="" class="img-fluid"></a>-->
+mrc_render_head("Expense Entry - MIST Reader's Club");
+mrc_render_navbar('admin', 'finance');
+?>
+<main class="mrc-main">
+  <div class="container">
+    <div class="mrc-card mrc-form-card">
+      <div class="mrc-card-header">
+        <div>
+          <h1 class="mrc-card-title fs-5">Expense Entry</h1>
+          <p class="text-muted small mb-0">Click a category section below to open its form fields and record an expenditure.</p>
+        </div>
+        <a href="Monthly_Expense.php" class="btn btn-sm btn-outline-secondary">Monthly Expense</a>
       </div>
-    
-      <nav id="navbar" class="navbar">
-        <ul>
-          <li><a class="nav-link scrollto active" href="admin_index.php">Admin</a></li>
-          
-          <li><a class="nav-link scrollto" href="Books.php">Add Books</a></li>
-          <li><a class="nav-link scrollto " href="admin_book_inventory.php">Book Inventory</a></li>
-         
-          <li><a class="nav-link scrollto" href="Admin_Book_status.php">Book Status</a></li>
-          <li class="dropdown"><a href="#"><span>Expenditure & Fund</span> <i class="bi bi-chevron-down"></i></a>
-            <ul>
-            <li><a class="nav-link scrollto" href="Monthly_Expense.php">Monthly Expense</a></li>
-              <li><a href="Event_expense.php">Event Expense</a></li>
-              <li><a href="View_fund.php">View Fund</a></li>
-              <li><a href="Expense_entry_form.php">=>Expense Entry<=</a></li>
-              <li><a href="fund_entry.php">=>Fund Entry<=</a></li>
-            </ul>
-        </ul>
-         
-         <!-- <li><a class="nav-link scrollto" href="About.php">Issue Report</a></li> -->
-          <li><a class="nav-link scrollto" href="Admin.php">Log Out</a></li>
-          <!--<li class="dropdown"><a href="#"><span>Log In</span> <i class="bi bi-chevron-down"></i></a>
-            <ul>
-              <li><a href="Admin.php">Admin Log In</a></li>
-              <li><a href="Student.php">Student Log In</a></li>
-            </ul> -->
-        </ul>
-        <i class="bi bi-list mobile-nav-toggle"></i>
-      </nav><!-- .navbar -->
-
-    </div>
-  </header><!-- End Header -->
-
-  
-
- 
-
-  <main id="main" style="margin-top: 157px;">
-
-    <form method="post" action="expense_entry_database.php" style="padding:50px;">
-      
-      <div class="row">
-            <h1 style="text-align: center; color: black; margin-bottom: 34px !important;">Expense Entry</h1>
-           
-            <!-- <div class="col">
-                <input type="Number" name="Date"class="form-control" placeholder="Date" aria-label="Date"><br>
-                <input type="text" name="Month"class="form-control" placeholder="Month" aria-label="Month"><br>
-                <input type="Number" name="Year"class="form-control" placeholder="Year" aria-label="Year">
-            </div> -->
-            <div class="row">
-            <div class="col">
-                <input type="Date" name="Date2" class="form-control" placeholder="Amount" aria-label="Amount">
+      <div class="mrc-card-body">
+        <form method="post" action="expense_entry_database.php">
+          <div class="row g-3 mb-4">
+            <div class="col-md-6">
+              <label for="Date2" class="form-label">Expense Date</label>
+              <input type="date" id="Date2" name="Date2" class="form-control" required>
             </div>
-        </div>
-        </div>
-       
-        <br>
-        <div class="row">
-            <div class="col">
-                <input type="Number" name="Amount" class="form-control" placeholder="Amount" aria-label="Amount">
+            <div class="col-md-6">
+              <label for="Amount" class="form-label">Amount (BDT)</label>
+              <input type="number" step="0.01" min="1" id="Amount" name="Amount" class="form-control" placeholder="Enter amount" required>
             </div>
-        </div>
-        <br> <br>
+          </div>
 
-        <div class="row">
-            <div class="col">
-                <div class="col-12" style="text-align:center; color:white;">
-                    <div class="input-group1">
-                        <b><label class="label" name="fir"><h4>Event Expense</h4></label></b>
-                        <div class="p-t-10">
-                            <label class="radio-container m-r-45">YES
-                                <input type="radio" name="fir" id="yescheck" onclick="text()" >
-                                <span class="checkmark"></span>
-                            </label> <!--radio-container.m-r-45-->
-                    
-                            <label class="radio-container">No
-                                <input type="radio" name="fir" id="nocheck" onclick="text()" checked>
-                                <span class="checkmark"></span>
-                            </label> <!--radio-container--> 
-                        </div> <!-- p-t-10 -->
-                    </div>  <!-- input-group1 -->
-                </div>  <!-- col-2 -->
-
-                <!--Input Field-->
-
-                <div class="col-12" style="text-align:center;">
-                    <div class="input-group1" id="mycode" style="visibility: hidden;">
-                    <input type="number" id="fno" name="Event_ID" class="form-control" placeholder="Event ID" aria-label="Event ID"> <br>
-                    <input type="text" id="fno" name="Expense_Category" class="form-control" placeholder="Expense Category" aria-label="Event Type"> <br>
-                    <input type="text" id="fno" name="Sponsor_Name" class="form-control" placeholder="Sponsor Name" aria-label="Sponsor Name">
-                    </div> <!--mycode.input-group1--> 
-                </div>  <!--col-2-->
-            </div>
-            
-            <div class="col">
-                
-                    <div class="col-12" style="text-align:center; color:white;">
-                        <div class="input-group1">
-                            <b><label class="label" name="fir"><h4>Book Purchased</h4></label></b>
-                            <div class="p-t-10">
-                                <label class="radio-container m-r-45">YES
-                                    <input type="radio" name="fir1" id="yescheck1" onclick="text1()">
-                                    <span class="checkmark"></span>
-                                </label> <!--radio-container.m-r-45-->
-                        
-                                <label class="radio-container">No
-                                    <input type="radio" name="fir1" id="nocheck1" onclick="text1()" checked>
-                                    <span class="checkmark"></span>
-                                </label> <!--radio-container--> 
-                            </div> <!-- p-t-10 -->
-                        </div>  <!-- input-group1 -->
-                    </div>  <!-- col-2 -->
-
-                    <!--Input Field-->
-
-                    <div class="col-12" style="text-align:center;">
-                        <div class="input-group1" id="mycode1" style="visibility: hidden;">
-                        <input type="number" id="fno" name="Book_Quantity" class="form-control" placeholder="Book Quantity" aria-label="Book Quantity">
-                        </div> <!--mycode.input-group1--> 
-                    </div>  <!--col-2-->
-                
+          <div class="row g-3">
+            <div class="col-md-4">
+              <div class="border rounded-3 p-3 h-100" id="card_event" style="cursor:pointer;" onclick="openSection('mycode', 'card_event', event)">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <span class="fw-semibold">Event Expense</span>
+                  <i class="bi bi-chevron-down text-muted"></i>
+                </div>
+                <div class="text-muted small mb-2">Click section to enter event expense</div>
+                <div id="mycode" style="display:none;" onclick="event.stopPropagation()">
+                  <div class="mb-2 mt-2">
+                    <select name="Event_ID" class="form-select form-select-sm" aria-label="Event ID">
+                      <option value="">Select Event</option>
+                      <?php foreach ($events as $ev): ?>
+                        <option value="<?= mrc_h((string)$ev['Event_ID']) ?>"><?= mrc_h($ev['Event_ID'] . ' - ' . $ev['Event_Name']) ?></option>
+                      <?php endforeach; ?>
+                    </select>
+                  </div>
+                  <div class="mb-2">
+                    <input type="text" name="Expense_Category" class="form-control form-control-sm" placeholder="Expense Category">
+                  </div>
+                  <div>
+                    <input type="text" name="Sponsor_Name" class="form-control form-control-sm" placeholder="Sponsor Name">
+                  </div>
+                </div>
+              </div>
             </div>
 
-            <div class="col">
-                
-                    <div class="col-12" style="text-align:center; color:white;">
-                        <div class="input-group1">
-                            <b><label class="label" name="fir"><h4>Others</h4></label></b>
-                            <div class="p-t-10">
-                                <label class="radio-container m-r-45">YES
-                                    <input type="radio" name="fir2" id="yescheck2" onclick="text2()">
-                                    <span class="checkmark"></span>
-                                </label> <!--radio-container.m-r-45-->
-                        
-                                <label class="radio-container">No
-                                    <input type="radio" name="fir2" id="nocheck2" onclick="text2()" checked>
-                                    <span class="checkmark"></span>
-                                </label> <!--radio-container--> 
-                            </div> <!-- p-t-10 -->
-                        </div>  <!-- input-group1 -->
-                    </div>  <!-- col-2 -->
-
-                    <!--Input Field-->
-
-                    <div class="col-12" style="text-align:center;">
-                        <div class="input-group1" id="mycode2" style="visibility: hidden;">
-                        <input type="text" id="fno" name="Category" class="form-control" placeholder="Category" aria-label="Category">
-                        </div> <!--mycode.input-group1--> 
-                    </div>  <!--col-2-->
-                
+            <div class="col-md-4">
+              <div class="border rounded-3 p-3 h-100" id="card_books" style="cursor:pointer;" onclick="openSection('mycode1', 'card_books', event)">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <span class="fw-semibold">Book Purchased</span>
+                  <i class="bi bi-chevron-down text-muted"></i>
+                </div>
+                <div class="text-muted small mb-2">Click section to enter book quantity</div>
+                <div id="mycode1" style="display:none;" onclick="event.stopPropagation()">
+                  <div class="mt-2">
+                    <input type="number" min="1" name="Book_Quantity" class="form-control form-control-sm" placeholder="Book Quantity">
+                  </div>
+                </div>
+              </div>
             </div>
 
+            <div class="col-md-4">
+              <div class="border rounded-3 p-3 h-100" id="card_others" style="cursor:pointer;" onclick="openSection('mycode2', 'card_others', event)">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <span class="fw-semibold">Others</span>
+                  <i class="bi bi-chevron-down text-muted"></i>
+                </div>
+                <div class="text-muted small mb-2">Click section to enter other category</div>
+                <div id="mycode2" style="display:none;" onclick="event.stopPropagation()">
+                  <div class="mt-2">
+                    <input type="text" name="Category" class="form-control form-control-sm" placeholder="Category (e.g. Maintenance)">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
 
-        </div>
-        <br> <br>
-
-        <div class="row1" style="margin-bottom: 0px;">
-            <button class="button1" name="HIT"type="submit" class="btn btn-primary">Submit</button>
-        </div>
-
-    </form>  
-
-  </main>
-    <br> <br> <br> 
-  <!-- ======= Footer ======= -->
-  <footer id="footer">
-    <div class="container">
-      <h3>MIST READERS CLUB</h3>
-      <p>READ MORE BOOKS,WIDEN YOUR KNOWLEDGE</p>
-      <div class="copyright">
-        &copy; Copyright <strong><span>MIST READERS CLUB</span></strong>. All Rights Reserved
+          <div class="d-flex justify-content-end mt-4">
+            <button class="btn btn-mrc px-4" name="HIT" type="submit">Save Expense</button>
+          </div>
+        </form>
       </div>
-      <div class="credits">
-        <!-- All the links in the footer should remain intact. -->
-        <!-- You can delete the links only if you purchased the pro version. -->
-        <!-- Licensing information: https://bootstrapmade.com/license/ -->
-        <!-- Purchase the pro version with working PHP/AJAX contact form: https://bootstrapmade.com/selecao-bootstrap-template/ -->
-        Designed by <a href="#">MIST CSE DEPARTMENT</a>
-      <!--</div>
     </div>
-  </footer><!-- End Footer -->
-
-  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
-
-  <!-- Vendor JS Files -->
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
-
-  <!-- Template Main JS File -->
-  <script src="assets/js/main.js"></script>
-
-  
-</body>
-
-</html>
+  </div>
+</main>
+<script>
+function openSection(sectionId, cardId) {
+  var el = document.getElementById(sectionId);
+  var card = document.getElementById(cardId);
+  var isOpen = el.style.display === 'block';
+  el.style.display = isOpen ? 'none' : 'block';
+  card.classList.toggle('border-primary', !isOpen);
+  if (isOpen) {
+    el.querySelectorAll('input, select').forEach(function(field) {
+      field.value = '';
+    });
+  }
+}
+</script>
+<?php mrc_render_footer(); ?>

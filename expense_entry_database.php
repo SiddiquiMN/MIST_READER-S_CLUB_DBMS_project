@@ -1,129 +1,100 @@
-<!DOCTYPE html>
-<html>
-  <body>
+<?php
+require_once __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/includes/db.php';
 
-    <?php
+mrc_require_admin();
 
-$conn=oci_connect("DBMS_PROJECT","1234","localhost/XE");
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['HIT'])) {
+    $Amount = trim($_POST['Amount'] ?? '');
+    $Event_ID = trim($_POST['Event_ID'] ?? '');
+    $Expense_Category = trim($_POST['Expense_Category'] ?? '');
+    $Sponsor_Name = trim($_POST['Sponsor_Name'] ?? '');
+    $Book_Quantity = trim($_POST['Book_Quantity'] ?? '');
+    $Category = trim($_POST['Category'] ?? '');
+    $Date2 = trim($_POST['Date2'] ?? '');
 
+    if ($Amount === '' || $Date2 === '' || !is_numeric($Amount) || (float)$Amount <= 0) {
+        echo "<script>alert('Please enter a valid Date and Amount.');window.location='Expense_entry_form.php';</script>";
+        exit();
+    }
 
-if (!$conn) {
-	$e = oci_error();
-	trigger_error(htmlentities($e['message'], ENT_QUOTES), E_USER_ERROR);
+    if ($Event_ID === '' && $Book_Quantity === '' && $Category === '') {
+        echo "<script>alert('Please select and fill at least one expense category (Event Expense, Book Purchased, or Others).');window.location='Expense_entry_form.php';</script>";
+        exit();
+    }
+
+    $ts = strtotime($Date2);
+    if ($ts === false) {
+        echo "<script>alert('Invalid date format.');window.location='Expense_entry_form.php';</script>";
+        exit();
+    }
+
+    $day = (int)date('d', $ts);
+    $month = date('F', $ts);
+    $year = (int)date('Y', $ts);
+
+    $pdo = mrc_db();
+    try {
+        $pdo->beginTransaction();
+
+        $stmtExp = $pdo->prepare(
+            'INSERT INTO Expenditure (Entry_Amount, Entry_Date, Entry_Month, Entry_Year)
+             VALUES (:amt, :d, :m, :y)'
+        );
+        $stmtExp->execute([
+            ':amt' => (float)$Amount,
+            ':d' => $day,
+            ':m' => $month,
+            ':y' => $year,
+        ]);
+        $entryNumber = (int)$pdo->lastInsertId();
+
+        if ($Event_ID !== '') {
+            $stmtEv = $pdo->prepare(
+                'INSERT INTO Event_Expense (Entry_Number, Event_ID, Type, Sponsor_Name)
+                 VALUES (:num, :eid, :type, :sponsor)'
+            );
+            $stmtEv->execute([
+                ':num' => $entryNumber,
+                ':eid' => (int)$Event_ID,
+                ':type' => $Expense_Category,
+                ':sponsor' => $Sponsor_Name,
+            ]);
+        }
+
+        if ($Book_Quantity !== '') {
+            $stmtBk = $pdo->prepare(
+                'INSERT INTO Books_Purchased (Entry_Number, Books_Quantity)
+                 VALUES (:num, :qty)'
+            );
+            $stmtBk->execute([
+                ':num' => $entryNumber,
+                ':qty' => (int)$Book_Quantity,
+            ]);
+        }
+
+        if ($Category !== '') {
+            $stmtOt = $pdo->prepare(
+                'INSERT INTO Others (Entry_Number, Category)
+                 VALUES (:num, :cat)'
+            );
+            $stmtOt->execute([
+                ':num' => $entryNumber,
+                ':cat' => $Category,
+            ]);
+        }
+
+        $pdo->commit();
+        echo "<script>alert('Expense Added Successfully!');window.location='Monthly_Expense.php';</script>";
+        exit();
+    } catch (Throwable $e) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+        echo "<script>alert('Could not save expense entry. Please check your inputs.');window.location='Expense_entry_form.php';</script>";
+        exit();
+    }
 }
 
-if(isset($_POST['HIT']))
-{	 
-	//$Date = $_POST['Date'];
-	//$Month = $_POST['Month'];
-	//$Year = $_POST['Year'];
-	$Amount = $_POST['Amount'];
-    $Event_ID = $_POST['Event_ID'];
-    $Expense_Category = $_POST['Expense_Category'];
-    $Sponsor_Name = $_POST['Sponsor_Name'];
-	$Book_Quantity = $_POST['Book_Quantity'];
-	$Category = $_POST['Category'];
-	$dATE2 = $_POST['Date2'];
-
-	ECHO "$dATE2";
-
-	 
-	$query00 = oci_parse($conn,"SELECT TO_CHAR(DATE '$dATE2', 'Month') AS Month FROM dual");
-	oci_execute($query00);
-
-	oci_fetch($query00 );
-	$month=oci_result($query00 , 'MONTH');
-
-	//echo "$event_ID";
-
-	$query01 = oci_parse($conn,"SELECT TO_CHAR(DATE '$dATE2', 'DD') AS DD FROM dual");
-	oci_execute($query01);
-
-	oci_fetch($query01);
-	$date=oci_result($query01 , 'DD');
-
-	//echo "$date";
-
-	$query02 = oci_parse($conn,"SELECT TO_CHAR(DATE '$dATE2', 'YYYY') AS YEAR FROM dual");
-	oci_execute($query02);
-
-	oci_fetch($query02);
-	$year=oci_result($query02 , 'YEAR');
-
-	//echo "$year";
-
-	
-	
-	$query = oci_parse($conn,"INSERT INTO Expenditure(Entry_Number, Entry_Date,Entry_Month,Entry_Year,Entry_Amount) 
-	values (Expense_Sequence.NEXTVAL,'$date','$month','$year','$Amount')");
-	$result = oci_execute($query);
-	/* ----->entry for expenditure <------- */
-
-
-	/*$sql = oci_parse($conn, "Insert into student(std_id) values('100101')"); 
-	oci_execute($sql);
-	$sql1 =  oci_parse($conn,"Insert into member(std_ID,MEM_DOB) VALUES ('100101', to_date('".$DOB."', 'YYYY-MM-DD'))");
-	oci_execute($sql1);
-*/ 
-  if($Event_ID!=NULL)
-	//$query1 = oci_parse($conn, "INSERT INTO Member(Std_ID,Mem_DOB,Mem_Gender,Mem_Email,Mem_Username,Mem_Password)      values ('".$ID."',to_date('".$DOB."','YYYY-MM-DD'),'$Gender','$Email','$Username','$Password')");
-
-   { $query1 = oci_parse($conn,"INSERT INTO Event_Expense(Entry_Number, Event_ID,Type,Sponsor_Name) 
-	values (Expense_Sequence.CURRVAL,'$Event_ID','$Expense_Category','$Sponsor_Name')");
-	
-	$result1 = oci_execute($query1);
-	if ($result && $result1) {
-		echo "<script> alert('Data Added Succesful');window.location='Expense_entry_form.php'</script>";
-		exit();
-
-			/* ----->entry for event_expense <------- */
-}
-
-
-}
-
-  if($Book_Quantity!=NULL)
-  {$query2 = oci_parse($conn,"INSERT INTO Books_Purchased(Entry_Number, Books_Quantity) 
-	values (Expense_Sequence.CURRVAL,'$Book_Quantity')");
-	$result2 = oci_execute($query2);
-	if ($result && $result2) {
-		echo "<script> alert('Data Added Succesful');window.location='Expense_entry_form.php'</script>";
-		exit();
-			/* ----->entry for books <------- */
-}
-
-
-
-
-}
-if($Category!=NULL)
-{$query3 = oci_parse($conn,"INSERT INTO Others(Entry_Number,Category) 
-  values (Expense_Sequence.CURRVAL,'$Category')");
-  $result3 = oci_execute($query3);
-  
-  if ($result3) {
-	echo "<script> alert('Data Added Succesful');window.location='Expense_entry_form.php'</script>";
-	exit();
-
-		/* ----->entry for others <------- */
-}
-
-
-}
-    /*$query2 = oci_parse($conn,"INSERT INTO Books_Purchased(Entry_Number, Books_Quantity) 
-	values (Expense_Sequence.NEXTVAL,'$Book_Quantity')"); */
-	
-	
-	//$result2 = oci_execute($query2);
-	
-
-
-	/*else{
-		echo "Error !";
-				exit();
-	} */
-}
-
-?>
-  </body>
-</html>
+header('Location: Expense_entry_form.php');
+exit();

@@ -1,0 +1,6 @@
+# Ensure GitHub Linguist detects PHP instead of Hack
+*.php linguist-language=PHP
+
+# Exclude vendored frontend libraries and archived SQL docs from language statistics
+assets/vendor/** linguist-vendored
+Backend?Docs/** linguist-documentation

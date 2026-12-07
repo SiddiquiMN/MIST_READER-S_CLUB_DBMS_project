@@ -1,196 +1,90 @@
+<?php
+require_once __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/includes/db.php';
+require_once __DIR__ . '/includes/layout.php';
 
-<!--Student login korle ei page e jabe -->
+mrc_require_student();
+$pdo = mrc_db();
+$books = $pdo->query('SELECT ISBN_NO, Title, PUBLISHER, BOOK_EDITION, GENRE FROM Available_Books ORDER BY Title ASC')->fetchAll();
 
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-  <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-
-  <title>MIST READER'S CLUB</title>
-  <meta content="" name="description">
-  <meta content="" name="keywords">
-
-  <!-- Favicons -->
-  <link href="assets/img/favicon.png" rel="icon">
-  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
-
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
-
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/animate.css/animate.min.css" rel="stylesheet">
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/remixicon/remixicon.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-  
-  <!-- Template Main CSS File -->
-  <link href="assets/css/style.css" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style1.css">
-
-  <!-- =======================================================
-  * Template Name: Selecao - v4.7.0
-  * Template URL: https://bootstrapmade.com/selecao-bootstrap-template/
-  * Author: BootstrapMade.com
-  * License: https://bootstrapmade.com/license/
-  ======================================================== -->
-</head>
-
-<body>
-
-  <!-- ======= Header ======= -->
-  <header id="header" class="fixed-top d-flex align-items-center">
-    <div class="container d-flex align-items-center justify-content-between">
-
-      <div class="logo">
-        <img src="assets/img/MIST_Logo.png" alt="MIST_Logo" style="height: 200PX; width: 50PX;">
-        <h1><a href="index.php">MIST Reader's Club</a></h1>
-        <!-- Uncomment below if you prefer to use an image logo -->
-        <!-- <a href="index.php"><img src="assets/img/logo.png" alt="" class="img-fluid"></a>-->
-      </div>
-    
-      <nav id="navbar" class="navbar">
-        <ul>
-          <li><a class="nav-link scrollto active" href="student_index.php">Welcome</a></li>
-          
-          <li><a class="nav-link scrollto" href="student_profile.php">Profile</a></li>
-          
-          <li><a class="nav-link scrollto" href="available_books_stuend.php">Available Books</a></li>
-          <li><a class="nav-link scrollto" href="Student.php">Log Out</a></li>
-        </ul>
-        <i class="bi bi-list mobile-nav-toggle"></i>
-      </nav><!-- .navbar -->
-
+mrc_render_head("Available Books - MIST Reader's Club");
+mrc_render_navbar('student', 'student_books');
+?>
+<main class="mrc-main">
+  <div class="container">
+    <div class="mrc-page-header">
+      <h1 class="mrc-page-title">Available Books Details</h1>
+      <p class="mrc-page-subtitle">Browse books currently available in the library and request an issue.</p>
     </div>
-  </header><!-- End Header -->
 
-  <!--available books start-->
-  <main id="main" style="margin-top: 157px;">
-  <br>
-  <h2 style="color:black; text-align:center;">Available Books Details</h2>
-  <br>
+    <div class="mrc-card mb-4">
+      <div class="mrc-card-header">
+        <h2 class="mrc-card-title">Library Catalog (Available)</h2>
+        <span class="badge bg-success-subtle text-success-emphasis"><?= count($books) ?> available</span>
+      </div>
+      <div class="table-responsive">
+        <table class="table mrc-table">
+          <thead>
+            <tr>
+              <th>ISBN No.</th>
+              <th>Book Title</th>
+              <th>Publisher</th>
+              <th>Edition</th>
+              <th>Genre</th>
+              <th class="text-end">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <?php if (empty($books)): ?>
+              <tr><td colspan="6" class="text-center text-muted py-4">No books currently available.</td></tr>
+            <?php else: ?>
+              <?php foreach ($books as $row): ?>
+                <tr>
+                  <td><span class="badge bg-light text-dark border"><?= mrc_h($row['ISBN_NO']) ?></span></td>
+                  <td class="fw-medium"><?= mrc_h($row['Title']) ?></td>
+                  <td><?= mrc_h($row['PUBLISHER'] ?: '-') ?></td>
+                  <td><?= mrc_h($row['BOOK_EDITION'] ?: '-') ?></td>
+                  <td><?= mrc_h($row['GENRE'] ?: '-') ?></td>
+                  <td class="text-end">
+                    <form method="post" action="demand_book_form.php" style="display:inline;">
+                      <input type="hidden" name="Book_Title" value="<?= mrc_h($row['Title']) ?>">
+                      <input type="hidden" name="ISBN_No" value="<?= mrc_h($row['ISBN_NO']) ?>">
+                      <button type="submit" name="save" class="btn btn-sm btn-mrc">Request Issue</button>
+                    </form>
+                  </td>
+                </tr>
+              <?php endforeach; ?>
+            <?php endif; ?>
+          </tbody>
+        </table>
+      </div>
+    </div>
 
-  <table class="table">
-      <thead>
-        <tr align="center">
-          <th scope="col">ISBN_NO</th> 
-          <th scope="col">Book Title</th>
-          <th scope="col">Publisher</th>
-          <th scope="col">Edition</th>  
-          <th scope="col">GENRE</th>    
-        </tr>
-      </thead>
-    <tbody class="table-group-divider">
-      
-        <?php
-
-          // Connects to the XE service (i.e. database) on the "localhost" machine
-
-
-          /* PHP CONNECT ER SOMOY ORACLE ER WORKSTATION E LOG IN ER JNNE JE USER R PASSWORD DEI SETA EKHANE DIBO. ONNO KONO USER, PASS NA */
-          /* EX:  amr workstation user: DBMS_PROJECT  &  pass: 1234. */
-          
-          $conn = oci_connect("DBMS_PROJECT","1234","localhost/XE");
-          if (!$conn) {
-              $e = oci_error();
-              trigger_error(htmlentities($e['message'], ENT_QUOTES), E_USER_ERROR);
-          }
-
-          $stid = oci_parse($conn, 'select *from Available_Books');
-          oci_execute($stid);
-
-
-          while ($row = oci_fetch_array($stid, OCI_ASSOC+OCI_RETURN_NULLS)) {
-              echo "<tr align='center'>\n";
-              foreach ($row as $item) {
-                  echo "    <td>" . ($item !== null ? htmlentities($item, ENT_QUOTES) : "&nbsp;") . "</td>\n";
-              }
-              echo "</tr>\n";
-          }
-
-        ?>
-
-
-    </tbody>
-  </table>
-  <br><br><br>
-
-
-  <h4 style="color: black; text-align:center;">If you have any demand regarding books please fill up the form attached below!</h4>
-    <br>
-    
-    <form method="post" action="demand_book_form.php" style="padding: 50px;">
-      
-      <div class="row">
-            <h5 style="text-align: center; color: black; margin-bottom: 34px !important;">***All the boxes should be filled up correctly***</h5>
-      </div>  
-
-        <div class="row">
-            <div class="col">
-                <input type="text" name="Book_Title" class="form-control" placeholder="Name of the Book" aria-label="Book_Title">
+    <div class="mrc-card mrc-form-card">
+      <div class="mrc-card-header">
+        <div>
+          <h2 class="mrc-card-title">Manual Book Demand Form</h2>
+          <p class="text-muted small mb-0">If you have any demand regarding books, fill up the form below.</p>
+        </div>
+      </div>
+      <div class="mrc-card-body">
+        <form method="post" action="demand_book_form.php">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="Book_Title" class="form-label">Name of the Book</label>
+              <input type="text" id="Book_Title" name="Book_Title" class="form-control" placeholder="Enter book title" required>
             </div>
-
-            <div class="col">
-                <input type="text" name="ISBN_No" class="form-control" placeholder="ISBN No" aria-label="ISBN No">
+            <div class="col-md-6">
+              <label for="ISBN_No" class="form-label">ISBN No.</label>
+              <input type="text" id="ISBN_No" name="ISBN_No" class="form-control" placeholder="Enter ISBN number" required>
             </div>
-        </div>   
-
-        <br><br>
-
-          <div class="row1" style="margin-bottom: 0px;">
-              <br> <button class="button1" name="save"type="submit" class="btn btn-primary">Submit</button>
           </div>
-        
-       
-
-    </form>  
-
-  </main>
-
-
-  <!--available books end-->
-
-
- 
-
-  
-    <br> <br> <br> <br> <br> <br>
-  <!-- ======= Footer ======= -->
-  <footer id="footer">
-    <div class="container">
-      <h3>MIST READERS CLUB</h3>
-      <p>READ MORE BOOKS,WIDEN YOUR KNOWLEDGE</p>
-      <div class="copyright">
-        &copy; Copyright <strong><span>MIST READERS CLUB</span></strong>. All Rights Reserved
+          <div class="d-flex justify-content-end mt-3">
+            <button class="btn btn-mrc px-4" name="save" type="submit">Submit Request</button>
+          </div>
+        </form>
       </div>
-      <div class="credits">
-        <!-- All the links in the footer should remain intact. -->
-        <!-- You can delete the links only if you purchased the pro version. -->
-        <!-- Licensing information: https://bootstrapmade.com/license/ -->
-        <!-- Purchase the pro version with working PHP/AJAX contact form: https://bootstrapmade.com/selecao-bootstrap-template/ -->
-        Designed by <a href="#">MIST CSE DEPARTMENT</a>
-      <!--</div>
     </div>
-  </footer><!-- End Footer -->
-
-  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
-
-  <!-- Vendor JS Files -->
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
-
-  <!-- Template Main JS File -->
-  <script src="assets/js/main.js"></script>
-
-</body>
-
-</html>
+  </div>
+</main>
+<?php mrc_render_footer(); ?>

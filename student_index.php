@@ -1,160 +1,87 @@
+<?php
+require_once __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/includes/db.php';
+require_once __DIR__ . '/includes/layout.php';
 
-<!-- Student logIn er por 1st ei page e asbe. student er home page bola jay -->
+$user = mrc_require_student();
+$pdo = mrc_db();
 
-<!DOCTYPE html>
-<html lang="en">
+$borrowedStmt = $pdo->prepare(
+    'SELECT COUNT(*) FROM Member m JOIN Books b ON b.Std_ID = m.Std_ID WHERE m.Mem_Username = :u'
+);
+$borrowedStmt->execute([':u' => $user]);
+$borrowedCount = (int)$borrowedStmt->fetchColumn();
 
-<head>
-  <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+$fineStmt = $pdo->prepare(
+    "SELECT COALESCE(SUM(CAST(ROUND((julianday('now') - julianday(b.Return_date)) * 5) AS INTEGER)), 0)
+     FROM Member m
+     JOIN Books b ON b.Std_ID = m.Std_ID
+     WHERE m.Mem_Username = :u AND b.Return_date IS NOT NULL AND julianday('now') > julianday(b.Return_date)"
+);
+$fineStmt->execute([':u' => $user]);
+$totalFine = (int)$fineStmt->fetchColumn();
 
-  <title>MIST READER'S CLUB</title>
-  <meta content="" name="description">
-  <meta content="" name="keywords">
+$availCount = (int)$pdo->query('SELECT COUNT(*) FROM Available_Books')->fetchColumn();
 
-  <!-- Favicons -->
-  <link href="assets/img/favicon.png" rel="icon">
-  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
-
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
-
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/animate.css/animate.min.css" rel="stylesheet">
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/remixicon/remixicon.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-  
-  <!-- Template Main CSS File -->
-  <link href="assets/css/style.css" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style1.css">
-
-  <!-- =======================================================
-  * Template Name: Selecao - v4.7.0
-  * Template URL: https://bootstrapmade.com/selecao-bootstrap-template/
-  * Author: BootstrapMade.com
-  * License: https://bootstrapmade.com/license/
-  ======================================================== -->
-</head>
-
-<body>
-
-  <!-- ======= Header ======= -->
-  <header id="header" class="fixed-top d-flex align-items-center  header-transparent ">
-    <div class="container d-flex align-items-center justify-content-between">
-
-      <div class="logo">
-        <img src="assets/img/MIST_Logo.png" alt="MIST_Logo" style="height: 200PX; width: 50PX;">
-        <h1><a href="index.php">MIST Reader's Club</a></h1>
-        <!-- Uncomment below if you prefer to use an image logo -->
-        <!-- <a href="index.php"><img src="assets/img/logo.png" alt="" class="img-fluid"></a>-->
-      </div>
-    
-
-      <nav id="navbar" class="navbar">
-        <ul>
-          <li><a class="nav-link scrollto active" href="student_index.php">Welcome</a></li>
-          
-          <li><a class="nav-link scrollto" href="student_profile.php">Profile</a></li>
-          
-          <li><a class="nav-link scrollto" href="available_books_stuend.php">Available Books</a></li>
-          <li><a class="nav-link scrollto" href="Student.php">Log Out</a></li>
-        </ul>
-        <i class="bi bi-list mobile-nav-toggle"></i>
-      </nav><!-- .navbar -->
-
-    </div>
-  </header><!-- End Header -->
-
-  <!-- ======= Hero Section ======= -->
-  <section id="hero" class="d-flex flex-column justify-content-end align-items-center">
-    <div id="heroCarousel" data-bs-interval="5000" class="container carousel carousel-fade" data-bs-ride="carousel">
-
-
-      <div class="carousel-indicators">
-        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
-        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1" aria-label="Slide 2"></button>
-        <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2" aria-label="Slide 3"></button>
-      </div>
-
-      <!-- Slide 1 -->
-      <div class="carousel-item active">
-        <div class="carousel-container">
-          <img src="assets/img/gallery1.jpg" class="d-block w-100" alt="Book1">
-        </div>
-      </div>
-       
-      <!-- Slide 2 -->
-      <div class="carousel-item">
-        <div class="carousel-container">
-          <img src="assets/img/gallery2.jpg" class="d-block w-100" alt="Book2">
-        </div>
-      </div>
-
-      <!-- Slide 3 -->
-      <div class="carousel-item">
-        <div class="carousel-container">
-          <img src="assets/img/gallery3.jpg" class="d-block w-100" alt="Book3">
-        </div>
-      </div>
-
-      <a class="carousel-control-prev" href="#heroCarousel" role="button" data-bs-slide="prev">
-        <span class="carousel-control-prev-icon bx bx-chevron-left" aria-hidden="true"></span>
-      </a>
-
-      <a class="carousel-control-next" href="#heroCarousel" role="button" data-bs-slide="next">
-        <span class="carousel-control-next-icon bx bx-chevron-right" aria-hidden="true"></span>
-      </a>
-
+mrc_render_head("Student Dashboard - MIST Reader's Club");
+mrc_render_navbar('student', 'student_home');
+?>
+<main class="mrc-main">
+  <div class="container">
+    <div class="mrc-page-header">
+      <h1 class="mrc-page-title">Welcome, <?= mrc_h($user) ?></h1>
+      <p class="mrc-page-subtitle">Manage your borrowed books, check overdue fines, and browse the library catalog.</p>
     </div>
 
-  
-  
-   
-
-  </section><!-- End Hero -->
-
-  <main id="main">
-
-    
-
-  </main><!-- End #main -->
-
-  <!-- ======= Footer ======= -->
-  <footer id="footer">
-    <div class="container">
-      <h3>MIST READERS CLUB</h3>
-      <p>READ MORE BOOKS,WIDEN YOUR KNOWLEDGE</p>
-      <div class="copyright">
-        &copy; Copyright <strong><span>MIST READERS CLUB</span></strong>. All Rights Reserved
+    <div class="row g-3 mb-4">
+      <div class="col-md-4">
+        <div class="mrc-stat-card">
+          <div class="mrc-stat-label">Books Currently Borrowed</div>
+          <div class="mrc-stat-value"><?= $borrowedCount ?></div>
+        </div>
       </div>
-      <div class="credits">
-        <!-- All the links in the footer should remain intact. -->
-        <!-- You can delete the links only if you purchased the pro version. -->
-        <!-- Licensing information: https://bootstrapmade.com/license/ -->
-        <!-- Purchase the pro version with working PHP/AJAX contact form: https://bootstrapmade.com/selecao-bootstrap-template/ -->
-        Designed by <a href="#">MIST CSE DEPARTMENT</a>
-      <!--</div>
+      <div class="col-md-4">
+        <div class="mrc-stat-card">
+          <div class="mrc-stat-label">Pending Fine</div>
+          <div class="mrc-stat-value <?= $totalFine > 0 ? 'text-danger' : 'text-success' ?>"><?= $totalFine ?> BDT</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="mrc-stat-card">
+          <div class="mrc-stat-label">Available Books</div>
+          <div class="mrc-stat-value text-primary"><?= $availCount ?></div>
+        </div>
+      </div>
     </div>
-  </footer><!-- End Footer -->
 
-  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
-
-  <!-- Vendor JS Files -->
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
-
-  <!-- Template Main JS File -->
-  <script src="assets/js/main.js"></script>
-
-</body>
-
-</html>
+    <div class="row g-3">
+      <div class="col-md-6">
+        <div class="mrc-card h-100">
+          <div class="mrc-card-body d-flex flex-column justify-content-between">
+            <div>
+              <h5 class="fw-bold mb-2"><i class="bi bi-book me-2 text-primary"></i>Browse Available Books</h5>
+              <p class="text-muted small">View all currently available books in the club library and submit an issue request in one click.</p>
+            </div>
+            <div>
+              <a href="available_books_stuend.php" class="btn btn-mrc btn-sm px-3">View Available Books</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="mrc-card h-100">
+          <div class="mrc-card-body d-flex flex-column justify-content-between">
+            <div>
+              <h5 class="fw-bold mb-2"><i class="bi bi-person-lines-fill me-2 text-primary"></i>My Profile &amp; Borrowed Books</h5>
+              <p class="text-muted small">Check your personal details, issue/return dates, and any overdue fines.</p>
+            </div>
+            <div>
+              <a href="student_profile.php" class="btn btn-outline-secondary btn-sm px-3">Open Profile</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<?php mrc_render_footer(); ?>

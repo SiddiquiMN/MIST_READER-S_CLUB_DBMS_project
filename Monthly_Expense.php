@@ -1,370 +1,237 @@
+<?php
+require_once __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/includes/db.php';
+require_once __DIR__ . '/includes/layout.php';
 
-<!--admin login er por ei page dekhte parbe -->
+mrc_require_admin();
+$pdo = mrc_db();
 
-<!DOCTYPE html>
-<html lang="en">
+$monthlyTotals = $pdo->query(
+    'SELECT Entry_Month, Entry_Year, SUM(Entry_Amount) AS total_amount
+     FROM Expenditure
+     GROUP BY Entry_Month, Entry_Year
+     ORDER BY Entry_Year DESC, Entry_Month ASC'
+)->fetchAll();
 
-<head>
-  <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+$months = $pdo->query('SELECT DISTINCT Entry_Month FROM Expenditure ORDER BY Entry_Month ASC')->fetchAll(PDO::FETCH_COLUMN);
 
-  <title>MIST READER'S CLUB</title>
-  <meta content="" name="description">
-  <meta content="" name="keywords">
+$selectedMonth = '';
+$eventExpenses = [];
+$booksPurchased = [];
+$otherExpenses = [];
 
-  <!-- Favicons -->
-  <link href="assets/img/favicon.png" rel="icon">
-  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit']) && !empty($_POST['Month'])) {
+    $selectedMonth = trim($_POST['Month']);
 
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+    $stmt1 = $pdo->prepare(
+        'SELECT e.Entry_Number, e.Entry_Amount, e.Entry_Date, e.Entry_Month, e.Entry_Year,
+                ee.Event_ID, ee.Type, ee.Sponsor_Name
+         FROM Expenditure e
+         JOIN Event_Expense ee ON ee.Entry_Number = e.Entry_Number
+         WHERE e.Entry_Month = :m
+         ORDER BY e.Entry_Year DESC, e.Entry_Date DESC'
+    );
+    $stmt1->execute([':m' => $selectedMonth]);
+    $eventExpenses = $stmt1->fetchAll();
 
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/animate.css/animate.min.css" rel="stylesheet">
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/remixicon/remixicon.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
- 
-  <!-- Template Main CSS File -->
-  <link href="assets/css/style.css" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style1.css">
+    $stmt2 = $pdo->prepare(
+        'SELECT e.Entry_Number, e.Entry_Amount, e.Entry_Date, e.Entry_Month, e.Entry_Year,
+                bp.Books_Quantity
+         FROM Expenditure e
+         JOIN Books_Purchased bp ON bp.Entry_Number = e.Entry_Number
+         WHERE e.Entry_Month = :m
+         ORDER BY e.Entry_Year DESC, e.Entry_Date DESC'
+    );
+    $stmt2->execute([':m' => $selectedMonth]);
+    $booksPurchased = $stmt2->fetchAll();
 
-  <!-- =======================================================
-  * Template Name: Selecao - v4.7.0
-  * Template URL: https://bootstrapmade.com/selecao-bootstrap-template/
-  * Author: BootstrapMade.com
-  * License: https://bootstrapmade.com/license/
-  ======================================================== -->
-</head>
+    $stmt3 = $pdo->prepare(
+        'SELECT e.Entry_Number, e.Entry_Amount, e.Entry_Date, e.Entry_Month, e.Entry_Year,
+                o.Category
+         FROM Expenditure e
+         JOIN Others o ON o.Entry_Number = e.Entry_Number
+         WHERE e.Entry_Month = :m
+         ORDER BY e.Entry_Year DESC, e.Entry_Date DESC'
+    );
+    $stmt3->execute([':m' => $selectedMonth]);
+    $otherExpenses = $stmt3->fetchAll();
+}
 
-<body style="background-image:url(./assets/img/bg_clr6.jpg); background-size:cover; background-repeat:no-repeat;">
-
-  <!-- ======= Header ======= -->
-  <header id="header" class="fixed-top d-flex align-items-center">
-    <div class="container d-flex align-items-center justify-content-between">
-
-      <div class="logo">
-        <img src="assets/img/MIST_Logo.png" alt="MIST_Logo" style="height: 200PX; width: 50PX;">
-        <h1><a href="index.php">MIST Reader's Club</a></h1>
-        <!-- Uncomment below if you prefer to use an image logo -->
-        <!-- <a href="index.php"><img src="assets/img/logo.png" alt="" class="img-fluid"></a>-->
+mrc_render_head("Monthly Expense - MIST Reader's Club");
+mrc_render_navbar('admin', 'finance');
+?>
+<main class="mrc-main">
+  <div class="container">
+    <div class="mrc-page-header d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2">
+      <div>
+        <h1 class="mrc-page-title">Monthly Expense Summary</h1>
+        <p class="mrc-page-subtitle">Review aggregated monthly expenditures and inspect detailed breakdowns by category.</p>
       </div>
-    
-      <nav id="navbar" class="navbar">
-        <ul>
-          <li><a class="nav-link scrollto active" href="admin_index.php">Admin</a></li>
-          
-          <li><a class="nav-link scrollto" href="Books.php">Add Books</a></li>
-          <li><a class="nav-link scrollto " href="admin_book_inventory.php">Book Inventory</a></li>
-         
-          <li><a class="nav-link scrollto" href="Admin_Book_status.php">Book Status</a></li>
-          <li class="dropdown"><a href="#"><span>Expenditure & Fund</span> <i class="bi bi-chevron-down"></i></a>
-            <ul>
-            <li><a class="nav-link scrollto" href="Monthly_Expense.php">Monthly Expense</a></li>
-              <li><a href="Event_expense.php">Event Expense</a></li>
-              <li><a href="">View Fund</a></li>
-              <li><a href="Expense_entry_form.php">=>Expense Entry<=</a></li>
-              <li><a href="fund_entry.php">=>Fund Entry<=</a></li>
-            </ul>
-        </ul>
-         
-         <!-- <li><a class="nav-link scrollto" href="About.php">Issue Report</a></li> -->
-          <li><a class="nav-link scrollto" href="Admin.php">Log Out</a></li>
-          <!--<li class="dropdown"><a href="#"><span>Log In</span> <i class="bi bi-chevron-down"></i></a>
-            <ul>
-              <li><a href="Admin.php">Admin Log In</a></li>
-              <li><a href="Student.php">Student Log In</a></li>
-            </ul> -->
-        </ul>
-        <i class="bi bi-list mobile-nav-toggle"></i>
-      </nav><!-- .navbar -->
-
+      <a href="Expense_entry_form.php" class="btn btn-mrc btn-sm px-3"><i class="bi bi-plus-lg me-1"></i>New Expense</a>
     </div>
-  </header><!-- End Header -->
 
-  
-
- 
-
-  <main id="main" style="margin-top: 157px;">
-  <h2 style="color:black; text-align:center;"><b>Monthly Expense for 2022</b></h2>
-  <br>
-  <table class="table">
-    <thead>
-      <tr align="center">
-        <th scope="col">Month</th>
-        <th scope="col">Amount Spent</th>
-       
-      </tr>
-    </thead>
-    <tbody class="table-group-divider">
-   
-    <?php
-
-  // Connects to the XE service (i.e. database) on the "localhost" machine
-
-
-  /* PHP CONNECT ER SOMOY ORACLE ER WORKSTATION E LOG IN ER JNNE JE USER R PASSWORD DEI SETA EKHANE DIBO. ONNO KONO USER, PASS NA */
-
-        $conn = oci_connect("DBMS_PROJECT","1234","localhost/XE"); 
-        if (!$conn) {
-            $e = oci_error();
-            trigger_error(htmlentities($e['message'], ENT_QUOTES), E_USER_ERROR);
-        }
-
-        $stid = oci_parse($conn,"select entry_month,sum(entry_amount) from expenditure group by entry_month");
-        oci_execute($stid);
-
-
-        while ($row = oci_fetch_array($stid, OCI_ASSOC+OCI_RETURN_NULLS)) {
-            echo "<tr align='center'>\n";
-            foreach ($row as $item) {
-                echo "    <td>" . ($item !== null ? htmlentities($item, ENT_QUOTES) : "&nbsp;") . "</td>\n";
-            }
-            echo "</tr>\n";
-        }
-
-        ?>
-    
-    </tbody>
-</table>
-
-<!--Drop down list theke month select korchi -->
- <h4 style="color: black; text-align:center;"><label for="cars">Select Month:</label> </h4>
-    <form action="" method="post" style="color: black; text-align:center;">
-    <select name="Month" style="height: 50px;">
-    <option value="Month" disabled selected>Choose option</option>
-        <!-- <option value="January">January</option>
-        <option value="February">February</option>
-        <option value="March">March</option>
-        <option value="April">April</option>
-        <option value="May">May</option>
-        <option value="June">June</option>
-        <option value="July">July</option>
-        <option value="August">August</option>
-        <option value="September">September</option>
-        <option value="October">October</option>
-        <option value="November">November</option>
-        <option value="December">December</option> -->
-       <?php  $conn = oci_connect("DBMS_PROJECT", "1234", "localhost/XE"); 
- $sql = 'SELECT Entry_Month FROM expenditure group by entry_month'; 
- $stid = oci_parse($conn, $sql); 
- $success = oci_execute($stid);
- ?>
- <?php 
-while ($row = oci_fetch_array($stid, OCI_ASSOC+OCI_RETURN_NULLS)) {
- // $selected = $_POST['Month'];
-  //echo "<option style=color: white; text-color:white; value='{$row['ENTRY_MONTH']}'</option>";}
-  echo "<option value='{$row['ENTRY_MONTH']}'>{$row['ENTRY_MONTH']}</option>";}
- ?>
-    </select>
-    <input style="height: 50px;" type="submit" name="submit" value="Submit">
-</form> 
-
-<br><br>
-    <!--Monthly Expense Detailed Table-->
-    <!--Event Expense-->
-<?php    
- if(isset($_POST['submit'])){
-  if(!empty($_POST['Month'])) {
-   
-$selected = $_POST['Month'];
-echo "<h4 style='color:black; text-align:center';><b>Event Expenses for the Month:  $selected</b></h4>";}}?> 
-    <table class="table">
-      <thead>
-        <tr align="center">
-        <th scope="col">Entry Number</th>
-        <th scope="col">Amount</th>
-        <th scope="col">Date</th>
-        <th scope="col">Month</th>
-        <th scope="col">Year</th>
-        <th scope="col">Event ID</th>
-        <th scope="col">Type</th>
-        <th scope="col">Sponsor Name</th>
-        </tr>
-      </thead>
-      <tbody class="table-group-divider">
-
-      <?php
-      if(isset($_POST['submit'])){
-        if(!empty($_POST['Month'])) {
-          $selected = $_POST['Month'];
-         
-          $conn = oci_connect("DBMS_PROJECT", "1234", "localhost/XE"); 
-          if (!$conn) {
-              $e = oci_error();
-              trigger_error(htmlentities($e['message'], ENT_QUOTES), E_USER_ERROR);
-          }
-         /*Monthly Event Expense */
-          $stid = oci_parse($conn,"select *from expenditure join event_expense using (entry_number) where entry_month='".$selected."' AND entry_year='2022'");
-          oci_execute($stid);
-          
-  
-          while ($row = oci_fetch_array($stid, OCI_ASSOC+OCI_RETURN_NULLS)) {
-              echo "<tr align='center'>\n";
-              foreach ($row as $item) {
-                  echo "    <td>" . ($item !== null ? htmlentities($item, ENT_QUOTES) : "&nbsp;") . "</td>\n";
-              }
-              echo "</tr>\n";
-          }
-
-          
-  
-    
-        } else {
-          echo 'Please select the value.';
-        }
-      }
-    ?>
-      </tbody>
-    </table>
-    <br>
- <!--Books Purchased Detailed Table -->
- <?php    
- if(isset($_POST['submit'])){
-  if(!empty($_POST['Month'])) {
-   
-$selected = $_POST['Month'];
-echo "<h4 style='color:black; text-align:center';><b>Books Purchased for the Month:  $selected</b></h4>";}}?> 
- 
- <table class="table">
-      <thead>
-        <tr align="center">
-        <th scope="col">Entry Number</th>
-        <th scope="col">Amount</th>
-        <th scope="col">Date</th>
-        <th scope="col">Month</th>
-        <th scope="col">Year</th>
-        <th scope="col">Books Quantity</th>
-        
-        </tr>
-      </thead>
-      <tbody class="table-group-divider">
-
-      <?php
-      if(isset($_POST['submit'])){
-        if(!empty($_POST['Month'])) {
-          $selected = $_POST['Month'];
-         
-          $conn = oci_connect("DBMS_PROJECT", "1234", "localhost/XE"); 
-          if (!$conn) {
-              $e = oci_error();
-              trigger_error(htmlentities($e['message'], ENT_QUOTES), E_USER_ERROR);
-          }
-         /*Others Expense */
-          $stid = oci_parse($conn,"select *from expenditure join books_purchased using (entry_number) where entry_month='".$selected."'AND entry_year='2022'");
-          oci_execute($stid);
-  
-  
-          while ($row = oci_fetch_array($stid, OCI_ASSOC+OCI_RETURN_NULLS)) {
-              echo "<tr align='center'>\n";
-              foreach ($row as $item) {
-                  echo "    <td>" . ($item !== null ? htmlentities($item, ENT_QUOTES) : "&nbsp;") . "</td>\n";
-              }
-              echo "</tr>\n";
-          }
-
-          
-  
-    
-        } else {
-          echo 'Please select the value.';
-        }
-      }
-    ?>
-      </tbody>
-    </table>
-    <br>
-    <!--Others monthly expense -->
-    <?php    
- if(isset($_POST['submit'])){
-  if(!empty($_POST['Month'])) {
-   
-$selected = $_POST['Month'];
-echo "<h4 style='color:black; text-align:center';><b>Other Expenses for the Month:  $selected</b></h4>";}}?> 
-    <table class="table">
-      <thead>
-        <tr align="center">
-        <th scope="col">Entry Number</th>
-        <th scope="col">Amount</th>
-        <th scope="col">Date</th>
-        <th scope="col">Month</th>
-        <th scope="col">Year</th>
-        <th scope="col">Category</th>
-        
-        </tr>
-      </thead>
-      <tbody class="table-group-divider">
-
-      <?php
-      if(isset($_POST['submit'])){
-        if(!empty($_POST['Month'])) {
-          $selected = $_POST['Month'];
-         
-          $conn = oci_connect("DBMS_PROJECT", "1234", "localhost/XE"); 
-          if (!$conn) {
-              $e = oci_error();
-              trigger_error(htmlentities($e['message'], ENT_QUOTES), E_USER_ERROR);
-          }
-         /*Others Expense */
-          $stid = oci_parse($conn,"select *from expenditure join others using (entry_number)  where entry_month='".$selected."'AND entry_year='2022'");
-          oci_execute($stid);
-  
-  
-          while ($row = oci_fetch_array($stid, OCI_ASSOC+OCI_RETURN_NULLS)) {
-              echo "<tr align='center'>\n";
-              foreach ($row as $item) {
-                  echo "    <td>" . ($item !== null ? htmlentities($item, ENT_QUOTES) : "&nbsp;") . "</td>\n";
-              }
-              echo "</tr>\n";
-          }
-
-          
-  
-    
-        } else {
-          echo 'Please select the value.';
-        }
-      }
-    ?>
-      </tbody>
-    </table>
-    <br>
-  <!-- ======= Footer ======= -->
-  <footer id="footer">
-    <div class="container">
-      <h3>MIST READERS CLUB</h3>
-      <p>READ MORE BOOKS,WIDEN YOUR KNOWLEDGE</p>
-      <div class="copyright">
-        &copy; Copyright <strong><span>MIST READERS CLUB</span></strong>. All Rights Reserved
+    <div class="mrc-card mb-4">
+      <div class="mrc-card-header">
+        <h2 class="mrc-card-title">Monthly Totals</h2>
       </div>
-      <div class="credits">
-        <!-- All the links in the footer should remain intact. -->
-        <!-- You can delete the links only if you purchased the pro version. -->
-        <!-- Licensing information: https://bootstrapmade.com/license/ -->
-        <!-- Purchase the pro version with working PHP/AJAX contact form: https://bootstrapmade.com/selecao-bootstrap-template/ -->
-        Designed by <a href="#">MIST CSE DEPARTMENT</a>
-      <!--</div>
+      <div class="table-responsive">
+        <table class="table mrc-table">
+          <thead>
+            <tr>
+              <th>Month</th>
+              <th>Year</th>
+              <th class="text-end">Amount Spent (BDT)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <?php if (empty($monthlyTotals)): ?>
+              <tr><td colspan="3" class="text-center text-muted py-4">No expenses recorded yet.</td></tr>
+            <?php else: ?>
+              <?php foreach ($monthlyTotals as $row): ?>
+                <tr>
+                  <td class="fw-medium"><?= mrc_h($row['Entry_Month']) ?></td>
+                  <td><?= mrc_h((string)$row['Entry_Year']) ?></td>
+                  <td class="text-end fw-semibold"><?= mrc_h(number_format((float)$row['total_amount'], 2)) ?></td>
+                </tr>
+              <?php endforeach; ?>
+            <?php endif; ?>
+          </tbody>
+        </table>
+      </div>
     </div>
-  </footer><!-- End Footer -->
 
-  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+    <div class="mrc-card mb-4">
+      <div class="mrc-card-body">
+        <form action="" method="post" class="row g-2 align-items-end">
+          <div class="col-sm-8 col-md-5">
+            <label for="MonthSelect" class="form-label">Filter Breakdown by Month</label>
+            <select id="MonthSelect" name="Month" class="form-select" required>
+              <option value="" disabled <?= $selectedMonth === '' ? 'selected' : '' ?>>Choose month</option>
+              <?php foreach ($months as $m): ?>
+                <option value="<?= mrc_h($m) ?>" <?= $selectedMonth === $m ? 'selected' : '' ?>><?= mrc_h($m) ?></option>
+              <?php endforeach; ?>
+            </select>
+          </div>
+          <div class="col-sm-4 col-md-3">
+            <button type="submit" name="submit" value="Submit" class="btn btn-mrc w-100">View Details</button>
+          </div>
+        </form>
+      </div>
+    </div>
 
-  <!-- Vendor JS Files -->
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
+    <?php if ($selectedMonth !== ''): ?>
+      <div class="mrc-card mb-4">
+        <div class="mrc-card-header">
+          <h2 class="mrc-card-title">Event Expenses for <?= mrc_h($selectedMonth) ?></h2>
+        </div>
+        <div class="table-responsive">
+          <table class="table mrc-table">
+            <thead>
+              <tr>
+                <th>Entry #</th>
+                <th>Amount</th>
+                <th>Date</th>
+                <th>Month</th>
+                <th>Year</th>
+                <th>Event ID</th>
+                <th>Type</th>
+                <th>Sponsor Name</th>
+              </tr>
+            </thead>
+            <tbody>
+              <?php if (empty($eventExpenses)): ?>
+                <tr><td colspan="8" class="text-center text-muted py-3">No event expenses for this month.</td></tr>
+              <?php else: ?>
+                <?php foreach ($eventExpenses as $row): ?>
+                  <tr>
+                    <td><?= mrc_h((string)$row['Entry_Number']) ?></td>
+                    <td class="fw-semibold"><?= mrc_h((string)$row['Entry_Amount']) ?></td>
+                    <td><?= mrc_h((string)$row['Entry_Date']) ?></td>
+                    <td><?= mrc_h($row['Entry_Month']) ?></td>
+                    <td><?= mrc_h((string)$row['Entry_Year']) ?></td>
+                    <td><?= mrc_h((string)$row['Event_ID']) ?></td>
+                    <td><?= mrc_h($row['Type'] ?: '-') ?></td>
+                    <td><?= mrc_h($row['Sponsor_Name'] ?: '-') ?></td>
+                  </tr>
+                <?php endforeach; ?>
+              <?php endif; ?>
+            </tbody>
+          </table>
+        </div>
+      </div>
 
-  <!-- Template Main JS File -->
-  <script src="assets/js/main.js"></script>
+      <div class="mrc-card mb-4">
+        <div class="mrc-card-header">
+          <h2 class="mrc-card-title">Books Purchased for <?= mrc_h($selectedMonth) ?></h2>
+        </div>
+        <div class="table-responsive">
+          <table class="table mrc-table">
+            <thead>
+              <tr>
+                <th>Entry #</th>
+                <th>Amount</th>
+                <th>Date</th>
+                <th>Month</th>
+                <th>Year</th>
+                <th>Books Quantity</th>
+              </tr>
+            </thead>
+            <tbody>
+              <?php if (empty($booksPurchased)): ?>
+                <tr><td colspan="6" class="text-center text-muted py-3">No book purchase expenses for this month.</td></tr>
+              <?php else: ?>
+                <?php foreach ($booksPurchased as $row): ?>
+                  <tr>
+                    <td><?= mrc_h((string)$row['Entry_Number']) ?></td>
+                    <td class="fw-semibold"><?= mrc_h((string)$row['Entry_Amount']) ?></td>
+                    <td><?= mrc_h((string)$row['Entry_Date']) ?></td>
+                    <td><?= mrc_h($row['Entry_Month']) ?></td>
+                    <td><?= mrc_h((string)$row['Entry_Year']) ?></td>
+                    <td><?= mrc_h((string)$row['Books_Quantity']) ?></td>
+                  </tr>
+                <?php endforeach; ?>
+              <?php endif; ?>
+            </tbody>
+          </table>
+        </div>
+      </div>
 
-</body>
-
-</html>
+      <div class="mrc-card">
+        <div class="mrc-card-header">
+          <h2 class="mrc-card-title">Other Expenses for <?= mrc_h($selectedMonth) ?></h2>
+        </div>
+        <div class="table-responsive">
+          <table class="table mrc-table">
+            <thead>
+              <tr>
+                <th>Entry #</th>
+                <th>Amount</th>
+                <th>Date</th>
+                <th>Month</th>
+                <th>Year</th>
+                <th>Category</th>
+              </tr>
+            </thead>
+            <tbody>
+              <?php if (empty($otherExpenses)): ?>
+                <tr><td colspan="6" class="text-center text-muted py-3">No other expenses for this month.</td></tr>
+              <?php else: ?>
+                <?php foreach ($otherExpenses as $row): ?>
+                  <tr>
+                    <td><?= mrc_h((string)$row['Entry_Number']) ?></td>
+                    <td class="fw-semibold"><?= mrc_h((string)$row['Entry_Amount']) ?></td>
+                    <td><?= mrc_h((string)$row['Entry_Date']) ?></td>
+                    <td><?= mrc_h($row['Entry_Month']) ?></td>
+                    <td><?= mrc_h((string)$row['Entry_Year']) ?></td>
+                    <td><?= mrc_h($row['Category'] ?: '-') ?></td>
+                  </tr>
+                <?php endforeach; ?>
+              <?php endif; ?>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    <?php endif; ?>
+  </div>
+</main>
+<?php mrc_render_footer(); ?>

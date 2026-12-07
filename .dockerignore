@@ -1,0 +1,7 @@
+.git
+.gitignore
+database/*.sqlite
+database/*.sqlite-*
+database/sessions
+Uploads/*
+README.md

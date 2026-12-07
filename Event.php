@@ -1,130 +1,90 @@
-<!DOCTYPE html>
-<html lang="en">
+<?php
+require_once __DIR__ . '/includes/db.php';
+require_once __DIR__ . '/includes/layout.php';
 
-<head>
-  <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+$pdo = mrc_db();
+$events = $pdo->query(
+    "SELECT e.Event_ID, e.Event_Name, e.Event_Date, COALESCE(GROUP_CONCAT(s.Segment, ', '), '-') AS Segments
+     FROM Event e
+     LEFT JOIN Segment_Name s ON s.Event_ID = e.Event_ID
+     GROUP BY e.Event_ID, e.Event_Name, e.Event_Date
+     ORDER BY e.Event_Date DESC"
+)->fetchAll();
 
-  <title>MIST READER'S CLUB</title>
-  <meta content="" name="description">
-  <meta content="" name="keywords">
+mrc_render_head("Events - MIST Reader's Club");
+mrc_render_navbar('public', 'events');
+?>
+<main class="mrc-main">
+  <div class="container">
+    <div class="mrc-page-header">
+      <h1 class="mrc-page-title">Club Events &amp; Competitions</h1>
+      <p class="mrc-page-subtitle">Explore MIST Reader's Club events and click any registration section below to participate.</p>
+    </div>
 
-  <!-- Favicons -->
-  <link href="assets/img/favicon.png" rel="icon">
-  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
-
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
-
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/animate.css/animate.min.css" rel="stylesheet">
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/remixicon/remixicon.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-  
-  <!-- Template Main CSS File -->
-  <link href="assets/css/style.css" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style1.css">
-
-  <!-- =======================================================
-  * Template Name: Selecao - v4.7.0
-  * Template URL: https://bootstrapmade.com/selecao-bootstrap-template/
-  * Author: BootstrapMade.com
-  * License: https://bootstrapmade.com/license/
-  ======================================================== -->
-</head>
-
-<body>
-
-  <!-- ======= Header ======= -->
-  <header id="header" class="fixed-top d-flex align-items-center">
-    <div class="container d-flex align-items-center justify-content-between">
-
-      <div class="logo">
-        <img src="assets/img/MIST_Logo.png" alt="MIST_Logo" style="height: 200PX; width: 50PX;">
-        <h1><a href="index.php">MIST Reader's Club</a></h1>
-        <!-- Uncomment below if you prefer to use an image logo -->
-        <!-- <a href="index.php"><img src="assets/img/logo.png" alt="" class="img-fluid"></a>-->
+    <div class="mrc-card mb-4">
+      <div class="mrc-card-body">
+        <span class="badge bg-primary-subtle text-primary-emphasis mb-2">Featured Event</span>
+        <h4 class="fw-bold mb-1">Intra Department Quiz Competition-2022</h4>
+        <p class="text-muted mb-0">Held from 3 July, 2022 &middot; Open for participants and student volunteers.</p>
       </div>
-    
-
-      <nav id="navbar" class="navbar">
-        <ul>
-          <li><a class="nav-link scrollto active" href="index.php">Home</a></li>
-          <li><a class="nav-link scrollto" href="Member Reg.php">Member Registration</a></li>
-          <li><a class="nav-link scrollto" href="panel_member.php">Panel Members</a></li>
-          <li><a class="nav-link scrollto " href="Event.php">Events</a></li>
-          <li><a class="nav-link scrollto" href="Gallery.php">Gallery</a></li>
-          <li><a class="nav-link scrollto" href="Contact.php">Contact</a></li>
-          <li><a class="nav-link scrollto" href="About.php">About</a></li>
-          <li class="dropdown"><a href="#"><span>Log In</span> <i class="bi bi-chevron-down"></i></a>
-            <ul>
-              <li><a href="Admin.php">Admin Log In</a></li>
-              <li><a href="Student.php">Student Log In</a></li>
-            </ul>
-        </ul>
-        <i class="bi bi-list mobile-nav-toggle"></i>
-      </nav><!-- .navbar -->
-
-    </div>
-  </header><!-- End Header -->
-
-  
-
- 
-
-  <main id="main" style="margin-top: 157px;">
-
-    <div class="event_info">
-        <h1>Intra Department Quiz Competition-2022 held from 3 july,2022</h1>
-          <h4>For participating in this prestigious event, fill up the form attaching below.</h4>
-          <br>
-          <h5><a href="Participate Reg.php"><u style="color: white;"><b><i>Participate Registration Form</i></b></u></a></h5>
-        <br> <br>
-        <h5>Want be a Volunteer in this upcomoing event?</h5>
-        <h5><a href="Volunteer Reg.php"><u style="color: white;"><b><i>Volunteer Registration Form</i></b></u></a></h5>
     </div>
 
-
-        
-
-  </main>
-
-  <!-- ======= Footer ======= -->
-  <footer id="footer">
-    <div class="container">
-      <h3>MIST READERS CLUB</h3>
-      <p>READ MORE BOOKS,WIDEN YOUR KNOWLEDGE</p>
-      <div class="copyright">
-        &copy; Copyright <strong><span>MIST READERS CLUB</span></strong>. All Rights Reserved
+    <div class="row g-3 mb-4">
+      <div class="col-md-6">
+        <a href="Participate Reg.php" class="mrc-card mrc-clickable-card h-100">
+          <div class="mrc-card-body d-flex align-items-center justify-content-between gap-3">
+            <div>
+              <h5 class="fw-bold mb-1"><i class="bi bi-trophy text-primary me-2"></i>Participate Registration Form</h5>
+              <p class="text-muted small mb-0">Click here to register as a participant in the quiz competition.</p>
+            </div>
+            <i class="bi bi-arrow-right-circle fs-4 text-primary"></i>
+          </div>
+        </a>
       </div>
-      <div class="credits">
-        <!-- All the links in the footer should remain intact. -->
-        <!-- You can delete the links only if you purchased the pro version. -->
-        <!-- Licensing information: https://bootstrapmade.com/license/ -->
-        <!-- Purchase the pro version with working PHP/AJAX contact form: https://bootstrapmade.com/selecao-bootstrap-template/ -->
-        Designed by <a href="#">MIST CSE DEPARTMENT</a>
-      <!--</div>
+      <div class="col-md-6">
+        <a href="Volunteer Reg.php" class="mrc-card mrc-clickable-card h-100">
+          <div class="mrc-card-body d-flex align-items-center justify-content-between gap-3">
+            <div>
+              <h5 class="fw-bold mb-1"><i class="bi bi-people text-primary me-2"></i>Volunteer Registration Form</h5>
+              <p class="text-muted small mb-0">Click here to join as an event volunteer for logistics or management.</p>
+            </div>
+            <i class="bi bi-arrow-right-circle fs-4 text-primary"></i>
+          </div>
+        </a>
+      </div>
     </div>
-  </footer><!-- End Footer -->
 
-  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
-
-  <!-- Vendor JS Files -->
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
-
-  <!-- Template Main JS File -->
-  <script src="assets/js/main.js"></script>
-
-</body>
-
-</html>
+    <div class="mrc-card">
+      <div class="mrc-card-header">
+        <h2 class="mrc-card-title">Club Events Schedule</h2>
+      </div>
+      <div class="table-responsive">
+        <table class="table mrc-table">
+          <thead>
+            <tr>
+              <th>Event ID</th>
+              <th>Event Name</th>
+              <th>Date</th>
+              <th>Segments</th>
+            </tr>
+          </thead>
+          <tbody>
+            <?php if (empty($events)): ?>
+              <tr><td colspan="4" class="text-center text-muted py-4">No events scheduled yet.</td></tr>
+            <?php else: ?>
+              <?php foreach ($events as $ev): ?>
+                <tr>
+                  <td><span class="badge bg-light text-dark border"><?= mrc_h((string)$ev['Event_ID']) ?></span></td>
+                  <td class="fw-medium"><?= mrc_h($ev['Event_Name']) ?></td>
+                  <td><?= mrc_h($ev['Event_Date']) ?></td>
+                  <td><?= mrc_h($ev['Segments']) ?></td>
+                </tr>
+              <?php endforeach; ?>
+            <?php endif; ?>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+<?php mrc_render_footer(); ?>

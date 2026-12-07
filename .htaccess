@@ -1,0 +1,8 @@
+Options -Indexes
+
+<FilesMatch "\.(sql|sqlite|sqlite3|db|txt)$">
+    Require all denied
+</FilesMatch>
+
+RewriteEngine On
+RewriteRule ^(database|includes)/ - [F,L]

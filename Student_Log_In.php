@@ -1,37 +1,26 @@
-<!DOCTYPE html>
-<html>
-<body>
-
 <?php
-        session_start();
-        global $conn;
-        $conn=oci_connect("MALIHA25","202014025","localhost/XE");
-        if(isset($_POST['Save'])){
-            $user = $_POST['username'];
-            $pass = $_POST['password'];
-            $s = oci_parse($conn, "select MEM_USERNAME,MEM_PASSWORD from member where MEM_USERNAME='$user' and MEM_PASSWORD='$pass'");       
-            oci_execute($s);
-            
-             $row = oci_fetch_all($s, $res);
-             if($row){
-                   $_SESSION['user']=$user;
-                   $_SESSION['time_start_login'] = time();
-                   header("location: student_profile.php");
-             }else{
+require_once __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/includes/db.php';
 
-                /*echo '<script type ="text/JavaScript">';  */
-                echo "<script> alert('Incorrect Username or Password');window.location='Student.php'</script>";  
-               /* echo '</script>';  */
-               
-               
-             }
-        }
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['Save'])) {
+    $user = trim($_POST['username'] ?? '');
+    $pass = trim($_POST['password'] ?? '');
 
+    $pdo = mrc_db();
+    $stmt = $pdo->prepare('SELECT Mem_Username FROM Member WHERE Mem_Username = :u AND Mem_Password = :p LIMIT 1');
+    $stmt->execute([':u' => $user, ':p' => $pass]);
+    $member = $stmt->fetch();
 
+    if ($member) {
+        $_SESSION['user'] = $member['Mem_Username'];
+        $_SESSION['time_start_login'] = time();
+        header('Location: student_profile.php');
+        exit();
+    }
 
-     ?>
-</body>
-</html>
+    echo "<script>alert('Incorrect Username or Password');window.location='Student.php';</script>";
+    exit();
+}
 
-
-
+header('Location: Student.php');
+exit();

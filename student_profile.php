@@ -1,201 +1,144 @@
+<?php
+require_once __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/includes/db.php';
+require_once __DIR__ . '/includes/layout.php';
 
-<!--Student login korle ei page e jabe -->
+$user = mrc_require_student();
+$pdo = mrc_db();
 
-<!DOCTYPE html>
-<html lang="en">
+$infoStmt = $pdo->prepare(
+    'SELECT s.Std_ID, s.Std_Name, s.Std_Department, s.Std_Level, s.Std_Phone, m.Mem_Email
+     FROM Member m
+     JOIN Student s ON s.Std_ID = m.Std_ID
+     WHERE m.Mem_Username = :u
+     LIMIT 1'
+);
+$infoStmt->execute([':u' => $user]);
+$studentInfo = $infoStmt->fetch();
 
-<head>
-  <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+$borrowedStmt = $pdo->prepare(
+    'SELECT b.Isbn_no, b.Title, b.Issue_date, b.Return_date
+     FROM Member m
+     JOIN Books b ON b.Std_ID = m.Std_ID
+     WHERE m.Mem_Username = :u'
+);
+$borrowedStmt->execute([':u' => $user]);
+$borrowedBooks = $borrowedStmt->fetchAll();
 
-  <title>MIST READER'S CLUB</title>
-  <meta content="" name="description">
-  <meta content="" name="keywords">
+$fineStmt = $pdo->prepare(
+    "SELECT b.Title,
+            CAST(ROUND(julianday('now') - julianday(b.Return_date)) AS INTEGER) AS days_overdue,
+            CAST(ROUND((julianday('now') - julianday(b.Return_date)) * 5) AS INTEGER) AS fine_amount
+     FROM Member m
+     JOIN Books b ON b.Std_ID = m.Std_ID
+     WHERE m.Mem_Username = :u
+       AND b.Return_date IS NOT NULL
+       AND julianday('now') > julianday(b.Return_date)"
+);
+$fineStmt->execute([':u' => $user]);
+$fines = $fineStmt->fetchAll();
 
-  <!-- Favicons -->
-  <link href="assets/img/favicon.png" rel="icon">
-  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
-
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
-
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/animate.css/animate.min.css" rel="stylesheet">
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/remixicon/remixicon.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-  
-  <!-- Template Main CSS File -->
-  <link href="assets/css/style.css" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style1.css">
-
-  <!-- =======================================================
-  * Template Name: Selecao - v4.7.0
-  * Template URL: https://bootstrapmade.com/selecao-bootstrap-template/
-  * Author: BootstrapMade.com
-  * License: https://bootstrapmade.com/license/
-  ======================================================== -->
-</head>
-
-<body>
-
-  <!-- ======= Header ======= -->
-  <header id="header" class="fixed-top d-flex align-items-center">
-    <div class="container d-flex align-items-center justify-content-between">
-
-      <div class="logo">
-        <img src="assets/img/MIST_Logo.png" alt="MIST_Logo" style="height: 200PX; width: 50PX;">
-        <h1><a href="index.php">MIST Reader's Club</a></h1>
-        <!-- Uncomment below if you prefer to use an image logo -->
-        <!-- <a href="index.php"><img src="assets/img/logo.png" alt="" class="img-fluid"></a>-->
-      </div>
-    
-      <nav id="navbar" class="navbar">
-        <ul>
-          <li><a class="nav-link scrollto active" href="student_index.php">Welcome</a></li>
-          
-          <li><a class="nav-link scrollto" href="student_profile.php">Profile</a></li>
-          
-          <li><a class="nav-link scrollto" href="available_books_stuend.php">Available Books</a></li>
-          <li><a class="nav-link scrollto" href="Student.php">Log Out</a></li>
-        </ul>
-        <i class="bi bi-list mobile-nav-toggle"></i>
-      </nav><!-- .navbar -->
-
+mrc_render_head("My Profile - MIST Reader's Club");
+mrc_render_navbar('student', 'student_profile');
+?>
+<main class="mrc-main">
+  <div class="container">
+    <div class="mrc-page-header">
+      <h1 class="mrc-page-title">Welcome, <?= mrc_h($user) ?>!</h1>
+      <p class="mrc-page-subtitle">Your membership profile, borrowed books, and fine status.</p>
     </div>
-  </header><!-- End Header -->
-<main id="main" style="margin-top: 157px;">
 
-    
-    <?php
-
-session_start();
-
-
-
-$user = $_SESSION['user'];
- echo "<h4 style='color:azure; text-align:center';><b>Welcome, $user!</b></h4>";
-// = "select title,issue_date,return_date from member join books using (std_id) where MEM_USERNAME='$user'";
-// $stid = oci_parse($conn, $sql);
-// oci_execute($stid);
-echo "<h4 style='color:azure; text-align:center';><b>Books Currently Borrowed:</b></h4>"; ?>
-
-   
- 
-    <table class="table">
-      <thead>
-        <tr align="center">
-        <th scope="col">Book Title</th>
-        <th scope="col">Issue Date</th>
-        <th scope="col">Return Date</th>
-       
-        </tr>
-      </thead>
-      <tbody class="table-group-divider">
-
-      <?php
-      
-         
-          $conn = oci_connect("MALIHA25","202014025","localhost/XE"); 
-          if (!$conn) {
-              $e = oci_error();
-              trigger_error(htmlentities($e['message'], ENT_QUOTES), E_USER_ERROR);
-          }
-       
-          $stid = oci_parse($conn,"select title,issue_date,return_date from member join books using (std_id) where MEM_USERNAME='$user'");
-         
-          oci_execute($stid);
-          
-  
-          while ($row = oci_fetch_array($stid, OCI_ASSOC+OCI_RETURN_NULLS)) {
-              echo "<tr align='center'>\n";
-              foreach ($row as $item) {
-                  echo "    <td>" . ($item !== null ? htmlentities($item, ENT_QUOTES) : "&nbsp;") . "</td>\n";
-              }
-              echo "</tr>\n";
-          }
-
-          
-  
-    
-    
-    
-    ?>
-      </tbody>
-    </table>
-
-   
-          
-    <br>
-    <table class="table">
-      <thead>
-        <tr align="center">
-        <th scope="col">Fine (if any)</th>
-     
-        </tr>
-      </thead>
-      <tbody class="table-group-divider">
-
-      <?php
-          $conn = oci_connect("MALIHA25","202014025","localhost/XE"); 
-          if (!$conn) {
-              $e = oci_error();
-              trigger_error(htmlentities($e['message'], ENT_QUOTES), E_USER_ERROR);
-          }
-          $stid2 = oci_parse($conn,"select round((sysdate -return_date)) from member join books using (std_id) where MEM_USERNAME='$user' AND sysdate>return_date");
-          oci_execute($stid2);
-  
-          while ($row = oci_fetch_array($stid2, OCI_ASSOC+OCI_RETURN_NULLS)) {
-              echo "<tr align='center'>\n";
-              foreach ($row as $item) {
-                  echo "    <td>" . ($item !== null ? htmlentities($item, ENT_QUOTES) : "&nbsp;") . "</td>\n";
-              }
-              echo "</tr>\n";
-          }
-
-          
-  
-    
-    
-    
-    ?>
-      </tbody>
-    </table>
-  <!-- ======= Footer ======= -->
-  <footer id="footer">
-    <div class="container">
-      <h3>MIST READERS CLUB</h3>
-      <p>READ MORE BOOKS,WIDEN YOUR KNOWLEDGE</p>
-      <div class="copyright">
-        &copy; Copyright <strong><span>MIST READERS CLUB</span></strong>. All Rights Reserved
+    <?php if ($studentInfo): ?>
+      <div class="mrc-card mb-4">
+        <div class="mrc-card-header">
+          <h2 class="mrc-card-title">Student Profile</h2>
+          <span class="badge bg-primary-subtle text-primary-emphasis">ID: <?= mrc_h($studentInfo['Std_ID']) ?></span>
+        </div>
+        <div class="mrc-card-body">
+          <div class="row g-3">
+            <div class="col-sm-6 col-lg-3">
+              <div class="text-muted small">Full Name</div>
+              <div class="fw-semibold"><?= mrc_h($studentInfo['Std_Name']) ?></div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+              <div class="text-muted small">Department &amp; Level</div>
+              <div class="fw-semibold"><?= mrc_h($studentInfo['Std_Department']) ?> (Level <?= mrc_h((string)$studentInfo['Std_Level']) ?>)</div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+              <div class="text-muted small">Email</div>
+              <div class="fw-semibold"><?= mrc_h($studentInfo['Mem_Email']) ?></div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+              <div class="text-muted small">Phone</div>
+              <div class="fw-semibold"><?= mrc_h($studentInfo['Std_Phone']) ?></div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="credits">
-        <!-- All the links in the footer should remain intact. -->
-        <!-- You can delete the links only if you purchased the pro version. -->
-        <!-- Licensing information: https://bootstrapmade.com/license/ -->
-        <!-- Purchase the pro version with working PHP/AJAX contact form: https://bootstrapmade.com/selecao-bootstrap-template/ -->
-        Designed by <a href="#">MIST CSE DEPARTMENT</a>
-      <!--</div>
+    <?php endif; ?>
+
+    <div class="mrc-card mb-4">
+      <div class="mrc-card-header">
+        <h2 class="mrc-card-title">Books Currently Borrowed</h2>
+        <a href="available_books_stuend.php" class="btn btn-sm btn-mrc">Request a Book</a>
+      </div>
+      <div class="table-responsive">
+        <table class="table mrc-table">
+          <thead>
+            <tr>
+              <th>ISBN</th>
+              <th>Book Title</th>
+              <th>Issue Date</th>
+              <th>Return Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            <?php if (empty($borrowedBooks)): ?>
+              <tr><td colspan="4" class="text-center text-muted py-4">No books currently borrowed.</td></tr>
+            <?php else: ?>
+              <?php foreach ($borrowedBooks as $row): ?>
+                <tr>
+                  <td><span class="badge bg-light text-dark border"><?= mrc_h($row['Isbn_no']) ?></span></td>
+                  <td class="fw-medium"><?= mrc_h($row['Title']) ?></td>
+                  <td><?= mrc_h($row['Issue_date'] ?: '-') ?></td>
+                  <td><?= mrc_h($row['Return_date'] ?: '-') ?></td>
+                </tr>
+              <?php endforeach; ?>
+            <?php endif; ?>
+          </tbody>
+        </table>
+      </div>
     </div>
-  </footer><!-- End Footer -->
 
-  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
-
-  <!-- Vendor JS Files -->
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
-
-  <!-- Template Main JS File -->
-  <script src="assets/js/main.js"></script>
-
-</body>
-
-</html>
+    <div class="mrc-card">
+      <div class="mrc-card-header">
+        <h2 class="mrc-card-title">Fine Details (5 BDT / overdue day)</h2>
+      </div>
+      <div class="table-responsive">
+        <table class="table mrc-table">
+          <thead>
+            <tr>
+              <th>Book Title</th>
+              <th>Days Overdue</th>
+              <th>Fine (BDT)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <?php if (empty($fines)): ?>
+              <tr><td colspan="3" class="text-center text-success py-4">No pending fine.</td></tr>
+            <?php else: ?>
+              <?php foreach ($fines as $fine): ?>
+                <tr>
+                  <td class="fw-medium"><?= mrc_h($fine['Title']) ?></td>
+                  <td><span class="badge bg-warning-subtle text-warning-emphasis"><?= mrc_h((string)$fine['days_overdue']) ?> days</span></td>
+                  <td><span class="fw-bold text-danger"><?= mrc_h((string)$fine['fine_amount']) ?> BDT</span></td>
+                </tr>
+              <?php endforeach; ?>
+            <?php endif; ?>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+<?php mrc_render_footer(); ?>

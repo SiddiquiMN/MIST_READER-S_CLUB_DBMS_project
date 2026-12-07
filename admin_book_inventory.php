@@ -1,178 +1,68 @@
- <!-- admin end er page eta-->
- <!-- database theke data view hosse ei page e-->
+<?php
+require_once __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/includes/db.php';
+require_once __DIR__ . '/includes/layout.php';
 
-<!DOCTYPE html>
-<html lang="en">
+mrc_require_admin();
+$pdo = mrc_db();
 
-<head>
-  <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+$inventory = $pdo->query(
+    "SELECT b.Isbn_no, b.Title, COALESCE(GROUP_CONCAT(a.Author_name, ', '), '-') AS Authors,
+            b.Publisher, b.Genre, b.Book_Edition, b.Donated_by
+     FROM Books b
+     LEFT JOIN Author_Name a ON a.Isbn_no = b.Isbn_no
+     WHERE b.Std_ID IS NULL
+     GROUP BY b.Isbn_no, b.Title, b.Publisher, b.Genre, b.Book_Edition, b.Donated_by
+     ORDER BY b.Title ASC"
+)->fetchAll();
 
-  <title>MIST READER'S CLUB</title>
-  <meta content="" name="description">
-  <meta content="" name="keywords">
-
-  <!-- Favicons -->
-  <link href="assets/img/favicon.png" rel="icon">
-  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
-
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
-
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/animate.css/animate.min.css" rel="stylesheet">
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/remixicon/remixicon.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-  
-  <!-- Template Main CSS File -->
-  <link href="assets/css/style.css" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style1.css">
-
-  <!-- =======================================================
-  * Template Name: Selecao - v4.7.0
-  * Template URL: https://bootstrapmade.com/selecao-bootstrap-template/
-  * Author: BootstrapMade.com
-  * License: https://bootstrapmade.com/license/
-  ======================================================== -->
-</head>
-
-<body style="background-image:url(./assets/img/bg_clr6.jpg); background-size:cover; background-repeat:no-repeat;">
-
-  <!-- ======= Header ======= -->
-  <header id="header" class="fixed-top d-flex align-items-center">
-    <div class="container d-flex align-items-center justify-content-between">
-
-      <div class="logo">
-        <img src="assets/img/MIST_Logo.png" alt="MIST_Logo" style="height: 200PX; width: 50PX;">
-        <h1><a href="index.php">MIST Reader's Club</a></h1>
-        <!-- Uncomment below if you prefer to use an image logo -->
-        <!-- <a href="index.php"><img src="assets/img/logo.png" alt="" class="img-fluid"></a>-->
+mrc_render_head("Book Inventory - MIST Reader's Club");
+mrc_render_navbar('admin', 'inventory');
+?>
+<main class="mrc-main">
+  <div class="container">
+    <div class="mrc-page-header d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2">
+      <div>
+        <h1 class="mrc-page-title">Book Inventory Details (Available Books)</h1>
+        <p class="mrc-page-subtitle">All books currently available on the library shelves.</p>
       </div>
-    
-
-      <nav id="navbar" class="navbar">
-        <ul>
-          <li><a class="nav-link scrollto active" href="admin_index.php">Admin</a></li>
-          
-          <li><a class="nav-link scrollto" href="Books.php">Add Books</a></li>
-          <li><a class="nav-link scrollto " href="admin_book_inventory.php">Book Inventory</a></li>
-         
-          <li><a class="nav-link scrollto" href="Admin_Book_status.php">Book Status</a></li>
-
-          <li class="dropdown"><a href="#"><span>Expenditure & Fund</span> <i class="bi bi-chevron-down"></i></a>
-            <ul>
-            <li><a class="nav-link scrollto" href="Monthly_Expense.php">Monthly Expense</a></li>
-            <li><a class="nav-link scrollto" href="Event_expense.php">Event Expense</a></li>
-                
-              <li><a href="View_fund.php">View Fund</a></li>
-              <li><a href="Expense_entry_form.php">=>Expense Entry<=</a></li>
-              <li><a href="fund_entry.php">=>Fund Entry<=</a></li>
-            </ul>
-        </ul>
-         
-         <!-- <li><a class="nav-link scrollto" href="About.php">Issue Report</a></li> -->
-          <li><a class="nav-link scrollto" href="Admin.php">Log Out</a></li>
-          <!--<li class="dropdown"><a href="#"><span>Log In</span> <i class="bi bi-chevron-down"></i></a>
-            <ul>
-              <li><a href="Admin.php">Admin Log In</a></li>
-              <li><a href="Student.php">Student Log In</a></li>
-            </ul> -->
-        </ul>
-        <i class="bi bi-list mobile-nav-toggle"></i>
-      </nav><!-- .navbar -->
-
-      
+      <a href="Books.php" class="btn btn-mrc btn-sm px-3"><i class="bi bi-plus-lg me-1"></i>Add Book</a>
     </div>
-  </header><!-- End Header -->
 
-  
-
- 
-
-  <main id="main" style="margin-top: 157px;">
-  <br>
-  <h2 style="color:black; text-align:center;">Book Inventory Details</h2>
-  <br>
-
-  <table class="table">
-      <thead>
-        <tr align="center">
-          <th scope="col">Book Title</th>   
-        </tr>
-      </thead>
-    <tbody class="table-group-divider">
-      
-        <?php
-
-          // Connects to the XE service (i.e. database) on the "localhost" machine
-
-
-          /* PHP CONNECT ER SOMOY ORACLE ER WORKSTATION E LOG IN ER JNNE JE USER R PASSWORD DEI SETA EKHANE DIBO. ONNO KONO USER, PASS NA */
-          /* EX:  amr workstation user: DBMS_PROJECT  &  pass: 1234. */
-
-          $conn = oci_connect("DBMS_PROJECT","1234","localhost/XE");
-          if (!$conn) {
-              $e = oci_error();
-              trigger_error(htmlentities($e['message'], ENT_QUOTES), E_USER_ERROR);
-          }
-
-          $stid = oci_parse($conn, 'SELECT Title FROM Books WHERE Std_ID IS  NULL');
-          oci_execute($stid);
-
-
-          while ($row = oci_fetch_array($stid, OCI_ASSOC+OCI_RETURN_NULLS)) {
-              echo "<tr align='center'>\n";
-              foreach ($row as $item) {
-                  echo "    <td>" . ($item !== null ? htmlentities($item, ENT_QUOTES) : "&nbsp;") . "</td>\n";
-              }
-              echo "</tr>\n";
-          }
-
-        ?>
-
-
-    </tbody>
-  </table>
-  <br>
-
-  </main>
-
-  <!-- ======= Footer ======= -->
-  <footer id="footer">
-    <div class="container">
-      <h3>MIST READERS CLUB</h3>
-      <p>READ MORE BOOKS,WIDEN YOUR KNOWLEDGE</p>
-      <div class="copyright">
-        &copy; Copyright <strong><span>MIST READERS CLUB</span></strong>. All Rights Reserved
+    <div class="mrc-card">
+      <div class="table-responsive">
+        <table class="table mrc-table">
+          <thead>
+            <tr>
+              <th>ISBN</th>
+              <th>Book Title</th>
+              <th>Author(s)</th>
+              <th>Publisher</th>
+              <th>Genre</th>
+              <th>Edition</th>
+              <th>Donated By</th>
+            </tr>
+          </thead>
+          <tbody>
+            <?php if (empty($inventory)): ?>
+              <tr><td colspan="7" class="text-center text-muted py-4">No available books in inventory.</td></tr>
+            <?php else: ?>
+              <?php foreach ($inventory as $row): ?>
+                <tr>
+                  <td><span class="badge bg-light text-dark border"><?= mrc_h($row['Isbn_no']) ?></span></td>
+                  <td class="fw-medium"><?= mrc_h($row['Title']) ?></td>
+                  <td><?= mrc_h($row['Authors']) ?></td>
+                  <td><?= mrc_h($row['Publisher'] ?: '-') ?></td>
+                  <td><?= mrc_h($row['Genre'] ?: '-') ?></td>
+                  <td><?= mrc_h($row['Book_Edition'] ?: '-') ?></td>
+                  <td><?= mrc_h($row['Donated_by'] ?: '-') ?></td>
+                </tr>
+              <?php endforeach; ?>
+            <?php endif; ?>
+          </tbody>
+        </table>
       </div>
-      <div class="credits">
-        <!-- All the links in the footer should remain intact. -->
-        <!-- You can delete the links only if you purchased the pro version. -->
-        <!-- Licensing information: https://bootstrapmade.com/license/ -->
-        <!-- Purchase the pro version with working PHP/AJAX contact form: https://bootstrapmade.com/selecao-bootstrap-template/ -->
-        Designed by <a href="#">MIST CSE DEPARTMENT</a>
-      <!--</div>
     </div>
-  </footer><!-- End Footer -->
-
-  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
-
-  <!-- Vendor JS Files -->
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
-
-  <!-- Template Main JS File -->
-  <script src="assets/js/main.js"></script>
-
-</body>
-
-</html>
+  </div>
+</main>
+<?php mrc_render_footer(); ?>

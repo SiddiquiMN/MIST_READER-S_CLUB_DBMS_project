@@ -1,40 +1,26 @@
-<!DOCTYPE html>
-<html>
-<body>
-
 <?php
-        session_start();
-        global $conn;
-        $conn=oci_connect("DBMS_PROJECT","1234","localhost/XE");
+require_once __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/includes/db.php';
 
-        if(isset($_POST['Save'])){
-            $a_user = $_POST['username'];
-            $a_pass = $_POST['password'];
-            $s = oci_parse($conn, "select a_username, a_password from AdminInfo where a_username='$a_user' and a_password='$a_pass'");       
-            oci_execute($s);
-            
-             $row = oci_fetch_all($s, $res);
-             if($row){
-                   $_SESSION['user']=$a_user;
-                   $_SESSION['time_start_login'] = time();
-                   header("location: admin_index.php");
-             }else{
-                
-               
-               /*echo '<script type ="text/JavaScript">'; */ 
-                echo "<script> alert('Incorrect Username or Password');window.location='Admin.php'</script>"; 
-                /*echo '</script>';*/ 
-                /*header("location:Admin.php");*/
-                    
-             }
-        }
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['Save'])) {
+    $a_user = trim($_POST['username'] ?? '');
+    $a_pass = trim($_POST['password'] ?? '');
 
+    $pdo = mrc_db();
+    $stmt = $pdo->prepare('SELECT a_username FROM AdminInfo WHERE a_username = :u AND a_password = :p LIMIT 1');
+    $stmt->execute([':u' => $a_user, ':p' => $a_pass]);
+    $admin = $stmt->fetch();
 
+    if ($admin) {
+        $_SESSION['admin_user'] = $admin['a_username'];
+        $_SESSION['time_start_login'] = time();
+        header('Location: admin_index.php');
+        exit();
+    }
 
-     ?>
-     <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
-</body>
-</html>
+    echo "<script>alert('Incorrect Username or Password');window.location='Admin.php';</script>";
+    exit();
+}
 
-
-
+header('Location: Admin.php');
+exit();

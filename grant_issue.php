@@ -1,40 +1,97 @@
-<!DOCTYPE html>
-<html>
-  <body>
+<?php
+require_once __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/includes/db.php';
 
-    <?php
-$conn=oci_connect("DBMS_PROJECT","1234","localhost/XE");
-if (!$conn) {
-	$e = oci_error();
-	trigger_error(htmlentities($e['message'], ENT_QUOTES), E_USER_ERROR);
+mrc_require_admin();
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    header('Location: Admin_Book_status.php');
+    exit();
 }
 
-if(isset($_POST['SUBMIT']))
-{	 
-	$ID = $_POST['Std_ID'];
-	$ISBN = $_POST['ISBN'];
-	
-	$query = oci_parse($conn, "UPDATE books SET STD_ID = (select STD_ID from issue_demand where ISBN_NO='$ISBN') WHERE ISBN_NO = '$ISBN'");
-    $query2 = oci_parse($conn, "UPDATE books SET Issue_Date = (sysdate) WHERE ISBN_NO = '$ISBN'");
-    $query3 = oci_parse($conn, "UPDATE books SET Return_Date = (sysdate+30) WHERE ISBN_NO = '$ISBN'");
-    $query4 = oci_parse($conn, "DELETE FROM ISSUE_DEMAND WHERE ISBN_NO = '$ISBN'");
+$pdo = mrc_db();
 
-	
-	$result = oci_execute($query);
-    $result2 = oci_execute($query2);
-    $result3= oci_execute($query3);
-	$result4= oci_execute($query4);
+if (isset($_POST['RETURN_BOOK'])) {
+    $ISBN = trim($_POST['ISBN'] ?? '');
+    if ($ISBN === '') {
+        echo "<script>alert('Invalid ISBN.');window.location='Admin_Book_status.php';</script>";
+        exit();
+    }
 
-	if ($result &&$result2 &&$result3 && $result4) {
-		echo "<script> alert('Data Added Succesful');window.location='Admin_Book_status.php'</script>";
-		exit();
-	}
-	else{
-		echo "<script> alert('Sorry! Error-404');window.location='Admin_Book_status.php'</script>";
-				exit();
-	}
+    $stmt = $pdo->prepare('UPDATE Books SET Std_ID = NULL, Issue_date = NULL, Return_date = NULL WHERE Isbn_no = :isbn');
+    $stmt->execute([':isbn' => $ISBN]);
+
+    echo "<script>alert('Book marked as returned.');window.location='Admin_Book_status.php';</script>";
+    exit();
 }
 
-?>
-  </body>
-</html>
+if (isset($_POST['SUBMIT'])) {
+    $ID = trim($_POST['Std_ID'] ?? '');
+    $ISBN = trim($_POST['ISBN'] ?? '');
+
+    if ($ISBN === '') {
+        echo "<script>alert('ISBN No. is required.');window.location='Admin_Book_status.php';</script>";
+        exit();
+    }
+
+    try {
+        $pdo->beginTransaction();
+
+        if ($ID === '') {
+            $demStmt = $pdo->prepare('SELECT Std_ID FROM ISSUE_DEMAND WHERE Isbn_no = :isbn LIMIT 1');
+            $demStmt->execute([':isbn' => $ISBN]);
+            $ID = (string)$demStmt->fetchColumn();
+        }
+
+        if ($ID === '') {
+            $pdo->rollBack();
+            echo "<script>alert('Please provide Student ID or select a pending demand.');window.location='Admin_Book_status.php';</script>";
+            exit();
+        }
+
+        $stdCheck = $pdo->prepare('SELECT 1 FROM Student WHERE Std_ID = :sid');
+        $stdCheck->execute([':sid' => $ID]);
+        if (!$stdCheck->fetchColumn()) {
+            $pdo->rollBack();
+            echo "<script>alert('Student ID not found.');window.location='Admin_Book_status.php';</script>";
+            exit();
+        }
+
+        $bookCheck = $pdo->prepare('SELECT Std_ID FROM Books WHERE Isbn_no = :isbn');
+        $bookCheck->execute([':isbn' => $ISBN]);
+        $bookRow = $bookCheck->fetch();
+        if (!$bookRow) {
+            $pdo->rollBack();
+            echo "<script>alert('Book ISBN not found.');window.location='Admin_Book_status.php';</script>";
+            exit();
+        }
+        if ($bookRow['Std_ID'] !== null) {
+            $pdo->rollBack();
+            echo "<script>alert('This book is already issued.');window.location='Admin_Book_status.php';</script>";
+            exit();
+        }
+
+        $upd = $pdo->prepare(
+            "UPDATE Books
+             SET Std_ID = :sid, Issue_date = date('now'), Return_date = date('now', '+30 days')
+             WHERE Isbn_no = :isbn"
+        );
+        $upd->execute([':sid' => $ID, ':isbn' => $ISBN]);
+
+        $del = $pdo->prepare('DELETE FROM ISSUE_DEMAND WHERE Isbn_no = :isbn');
+        $del->execute([':isbn' => $ISBN]);
+
+        $pdo->commit();
+        echo "<script>alert('Book issued successfully!');window.location='Admin_Book_status.php';</script>";
+        exit();
+    } catch (Throwable $e) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+        echo "<script>alert('Could not grant book issue.');window.location='Admin_Book_status.php';</script>";
+        exit();
+    }
+}
+
+header('Location: Admin_Book_status.php');
+exit();

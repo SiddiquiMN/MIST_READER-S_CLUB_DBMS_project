@@ -1,76 +1,35 @@
 <?php
-//This code shows how to Upload And Insert Image Into Mysql Database Using Php Html.
+// Legacy upload scratch script cleaned for PHP 8 compatibility.
+$message = '';
 
-//connecting to uploadFile database.
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['uploadfilesub']) && isset($_FILES['uploadfile'])) {
+    $file = $_FILES['uploadfile'];
+    $ext = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
+    $allowed = ['jpg', 'jpeg', 'png', 'webp'];
 
-$conn = mysqli_connect("localhost", "root", "", "uploadFile");
-
-if($conn) {
-
-//if connection has been established display connected.
-
-echo "connected";
-
+    if ($file['error'] === UPLOAD_ERR_OK && in_array($ext, $allowed, true)) {
+        $folder = __DIR__ . '/Uploads/';
+        if (!is_dir($folder)) {
+            mkdir($folder, 0775, true);
+        }
+        $target = $folder . basename($file['name']);
+        if (move_uploaded_file($file['tmp_name'], $target)) {
+            $message = 'Image uploaded successfully.';
+        }
+    } else {
+        $message = 'Please select a valid image file (jpg, jpeg, png, webp).';
+    }
 }
-
-//if button with the name uploadfilesub has been clicked
-
-if(isset($_POST&#91;'uploadfilesub'&#93;)) {
-
-//declaring variables
-
-$filename = $_FILES&#91;'uploadfile'&#93;&#91;'name'&#93;;
-
-$filetmpname = $_FILES&#91;'uploadfile'&#93;&#91;'tmp_name'&#93;;
-
-//folder where images will be uploaded
-
-$folder = 'imagesuploadedf/';
-
-//function for saving the uploaded images in a specific folder
-
-move_uploaded_file($filetmpname, $folder.$filename);
-
-//inserting image details (ie image name) in the database
-
-$sql = "INSERT INTO uploadedimage (imagename)  VALUES ('$filename')";
-
-$qry = mysqli_query($conn,  $sql);
-
-if( $qry) {
-
-echo "</br>image uploaded"; 
-
-}
-
-}
-
- 
-
 ?>
-
- 
-
- 
-
 <!DOCTYPE html>
-
 <html>
-
 <body>
-
-<!--Make sure to put "enctype="multipart/form-data" inside form tag when uploading files -->
-
-<form action="" method="post" enctype="multipart/form-data" >
-
-<!--input tag for file types should have a "type" attribute with value "file"-->
-
-<input type="file" name="uploadfile" />
-
-<input type="submit" name="uploadfilesub" value="upload" />
-
+<?php if ($message !== ''): ?>
+  <p><?= htmlspecialchars($message, ENT_QUOTES, 'UTF-8') ?></p>
+<?php endif; ?>
+<form action="" method="post" enctype="multipart/form-data">
+  <input type="file" name="uploadfile" required />
+  <input type="submit" name="uploadfilesub" value="upload" />
 </form>
-
 </body>
-
 </html>
