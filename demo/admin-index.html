@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - MIST Reader&#039;s Club</title>
+  <link href="../assets/img/favicon.png" rel="icon">
+  <link href="../assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="../assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="../assets/css/minimal.css" rel="stylesheet">
+</head>
+<body class="mrc-body">
+<div style="background:#0f172a;color:#e2e8f0;font-size:12px;padding:6px 12px;text-align:center;"><strong>Static Frontend Preview (GitHub Pages)</strong> &mdash; UI &amp; Navigation Demo &middot; <a href="https://github.com/SiddiquiMN/MIST_READER-S_CLUB_DBMS_project" style="color:#93c5fd;text-decoration:underline;" target="_blank" rel="noopener">View Source &amp; Live Setup on GitHub</a></div><header class="sticky-top">
+  <nav class="navbar navbar-expand-lg mrc-navbar">
+    <div class="container">
+      <a class="mrc-brand" href="admin-index.html">
+        <img src="../assets/img/MIST_Logo.png" alt="MIST Logo">
+        <span>MIST Reader's Club</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mrcNav" aria-controls="mrcNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mrcNav">
+                  <ul class="navbar-nav me-auto ms-lg-4 gap-lg-1">
+            <li class="nav-item"><a class="nav-link active" href="admin-index.html">Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link" href="add-books.html">Add Books</a></li>
+            <li class="nav-item"><a class="nav-link" href="book-inventory.html">Book Inventory</a></li>
+            <li class="nav-item"><a class="nav-link" href="book-status.html">Book Status</a></li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Expenditure &amp; Fund</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="view-fund.html">View Fund</a></li>
+                <li><a class="dropdown-item" href="fund-entry.html">Fund Entry</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="monthly-expense.html">Monthly Expense</a></li>
+                <li><a class="dropdown-item" href="event-expense.html">Event Expense</a></li>
+                <li><a class="dropdown-item" href="expense-entry.html">Expense Entry</a></li>
+              </ul>
+            </li>
+          </ul>
+          <div class="d-flex align-items-center gap-3 mt-2 mt-lg-0">
+            <span class="badge bg-primary-subtle text-primary-emphasis px-2 py-1"><i class="bi bi-shield-check me-1"></i>Sowmik21</span>
+            <a class="btn btn-sm btn-outline-danger px-3" href="admin-login.html">Log Out</a>
+          </div>
+              </div>
+    </div>
+  </nav>
+</header>
+    <main class="mrc-main">
+  <div class="container">
+    <div class="mrc-page-header">
+      <h1 class="mrc-page-title">Admin Dashboard</h1>
+      <p class="mrc-page-subtitle">Signed in as <strong>Sowmik21</strong>. Manage library inventory, book issues, and club finances.</p>
+    </div>
+
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-lg-3">
+        <div class="mrc-stat-card">
+          <div class="mrc-stat-label">Available Books</div>
+          <div class="mrc-stat-value text-success">4</div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="mrc-stat-card">
+          <div class="mrc-stat-label">Issued Books</div>
+          <div class="mrc-stat-value text-primary">6</div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="mrc-stat-card">
+          <div class="mrc-stat-label">Pending Demands</div>
+          <div class="mrc-stat-value text-warning">1</div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="mrc-stat-card">
+          <div class="mrc-stat-label">Remaining Fund</div>
+          <div class="mrc-stat-value">17,800 BDT</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-md-4">
+        <div class="mrc-card h-100">
+          <div class="mrc-card-body d-flex flex-column justify-content-between">
+            <div>
+              <h5 class="fw-bold mb-2"><i class="bi bi-journal-plus text-primary me-2"></i>Library Catalog</h5>
+              <p class="text-muted small">Add newly acquired or donated books and inspect currently available inventory.</p>
+            </div>
+            <div class="d-flex gap-2">
+              <a href="add-books.html" class="btn btn-sm btn-mrc">Add Book</a>
+              <a href="book-inventory.html" class="btn btn-sm btn-outline-secondary">Book Inventory</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="mrc-card h-100">
+          <div class="mrc-card-body d-flex flex-column justify-content-between">
+            <div>
+              <h5 class="fw-bold mb-2"><i class="bi bi-arrow-left-right text-primary me-2"></i>Book Issues &amp; Fines</h5>
+              <p class="text-muted small">Approve student book requests, track return dates, mark books returned, and review fines.</p>
+            </div>
+            <div>
+              <a href="book-status.html" class="btn btn-sm btn-mrc">Manage Book Status</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="mrc-card h-100">
+          <div class="mrc-card-body d-flex flex-column justify-content-between">
+            <div>
+              <h5 class="fw-bold mb-2"><i class="bi bi-wallet2 text-primary me-2"></i>Funds &amp; Expenses</h5>
+              <p class="text-muted small">Record incoming funds, log event/book/other expenses, and review monthly reports.</p>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="view-fund.html" class="btn btn-sm btn-mrc">View Fund</a>
+              <a href="monthly-expense.html" class="btn btn-sm btn-outline-secondary">Monthly Expense</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="mrc-footer">
+  <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
+    <div>
+      <strong class="text-dark">MIST Reader's Club</strong>
+      <span class="ms-2">Read more books, widen your knowledge.</span>
+    </div>
+    <div>&copy; MIST CSE Department &middot; All Rights Reserved</div>
+  </div>
+</footer>
+<script src="../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

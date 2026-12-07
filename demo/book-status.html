@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Status - MIST Reader&#039;s Club</title>
+  <link href="../assets/img/favicon.png" rel="icon">
+  <link href="../assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="../assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="../assets/css/minimal.css" rel="stylesheet">
+</head>
+<body class="mrc-body">
+<div style="background:#0f172a;color:#e2e8f0;font-size:12px;padding:6px 12px;text-align:center;"><strong>Static Frontend Preview (GitHub Pages)</strong> &mdash; UI &amp; Navigation Demo &middot; <a href="https://github.com/SiddiquiMN/MIST_READER-S_CLUB_DBMS_project" style="color:#93c5fd;text-decoration:underline;" target="_blank" rel="noopener">View Source &amp; Live Setup on GitHub</a></div><header class="sticky-top">
+  <nav class="navbar navbar-expand-lg mrc-navbar">
+    <div class="container">
+      <a class="mrc-brand" href="admin-index.html">
+        <img src="../assets/img/MIST_Logo.png" alt="MIST Logo">
+        <span>MIST Reader's Club</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mrcNav" aria-controls="mrcNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mrcNav">
+                  <ul class="navbar-nav me-auto ms-lg-4 gap-lg-1">
+            <li class="nav-item"><a class="nav-link" href="admin-index.html">Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link" href="add-books.html">Add Books</a></li>
+            <li class="nav-item"><a class="nav-link" href="book-inventory.html">Book Inventory</a></li>
+            <li class="nav-item"><a class="nav-link active" href="book-status.html">Book Status</a></li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Expenditure &amp; Fund</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="view-fund.html">View Fund</a></li>
+                <li><a class="dropdown-item" href="fund-entry.html">Fund Entry</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="monthly-expense.html">Monthly Expense</a></li>
+                <li><a class="dropdown-item" href="event-expense.html">Event Expense</a></li>
+                <li><a class="dropdown-item" href="expense-entry.html">Expense Entry</a></li>
+              </ul>
+            </li>
+          </ul>
+          <div class="d-flex align-items-center gap-3 mt-2 mt-lg-0">
+            <span class="badge bg-primary-subtle text-primary-emphasis px-2 py-1"><i class="bi bi-shield-check me-1"></i>Sowmik21</span>
+            <a class="btn btn-sm btn-outline-danger px-3" href="admin-login.html">Log Out</a>
+          </div>
+              </div>
+    </div>
+  </nav>
+</header>
+    <main class="mrc-main">
+  <div class="container">
+    <div class="mrc-page-header">
+      <h1 class="mrc-page-title">Book Status &amp; Issue Management</h1>
+      <p class="mrc-page-subtitle">Track currently borrowed books, overdue fines, and student issue requests.</p>
+    </div>
+
+    <div class="mrc-card mb-4">
+      <div class="mrc-card-header">
+        <h2 class="mrc-card-title">Book Status (Currently Issued)</h2>
+        <span class="badge bg-primary-subtle text-primary-emphasis">6 issued</span>
+      </div>
+      <div class="table-responsive">
+        <table class="table mrc-table">
+          <thead>
+            <tr>
+              <th>Student ID</th>
+              <th>Name</th>
+              <th>Department</th>
+              <th>ISBN</th>
+              <th>Book</th>
+              <th>Issue Date</th>
+              <th>Return Date</th>
+              <th class="text-end">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+                                          <tr>
+                  <td><span class="badge bg-light text-dark border">202119030</span></td>
+                  <td class="fw-medium">Sheraf Saheel</td>
+                  <td>EECE</td>
+                  <td>13246578</td>
+                  <td>The Notebook</td>
+                  <td>2022-05-03</td>
+                  <td>2022-06-03</td>
+                  <td class="text-end">
+                    <form method="post" action="#" onsubmit="event.preventDefault(); alert('GitHub Pages Static Preview: Form UI validated! For live database persistence, run the PHP/SQLite app locally or on Render.');" style="display:inline;">
+                      <input type="hidden" name="ISBN" value="13246578">
+                      <button type="submit" name="RETURN_BOOK" class="btn btn-sm btn-outline-warning">Mark Returned</button>
+                    </form>
+                  </td>
+                </tr>
+                              <tr>
+                  <td><span class="badge bg-light text-dark border">202116008</span></td>
+                  <td class="fw-medium">Ilma Binte Maksud</td>
+                  <td>NSE</td>
+                  <td>13246587</td>
+                  <td>Lolita</td>
+                  <td>2022-05-03</td>
+                  <td>2022-06-03</td>
+                  <td class="text-end">
+                    <form method="post" action="#" onsubmit="event.preventDefault(); alert('GitHub Pages Static Preview: Form UI validated! For live database persistence, run the PHP/SQLite app locally or on Render.');" style="display:inline;">
+                      <input type="hidden" name="ISBN" value="13246587">
+                      <button type="submit" name="RETURN_BOOK" class="btn btn-sm btn-outline-warning">Mark Returned</button>
+                    </form>
+                  </td>
+                </tr>
+                              <tr>
+                  <td><span class="badge bg-light text-dark border">201918021</span></td>
+                  <td class="fw-medium">Alif Khan</td>
+                  <td>IPE</td>
+                  <td>13245678</td>
+                  <td>The Night Swim</td>
+                  <td>2022-05-05</td>
+                  <td>2022-06-05</td>
+                  <td class="text-end">
+                    <form method="post" action="#" onsubmit="event.preventDefault(); alert('GitHub Pages Static Preview: Form UI validated! For live database persistence, run the PHP/SQLite app locally or on Render.');" style="display:inline;">
+                      <input type="hidden" name="ISBN" value="13245678">
+                      <button type="submit" name="RETURN_BOOK" class="btn btn-sm btn-outline-warning">Mark Returned</button>
+                    </form>
+                  </td>
+                </tr>
+                              <tr>
+                  <td><span class="badge bg-light text-dark border">202115015</span></td>
+                  <td class="fw-medium">Maria Tabassum</td>
+                  <td>Aero</td>
+                  <td>13345678</td>
+                  <td>The Sun Down Motel</td>
+                  <td>2022-05-15</td>
+                  <td>2022-06-15</td>
+                  <td class="text-end">
+                    <form method="post" action="#" onsubmit="event.preventDefault(); alert('GitHub Pages Static Preview: Form UI validated! For live database persistence, run the PHP/SQLite app locally or on Render.');" style="display:inline;">
+                      <input type="hidden" name="ISBN" value="13345678">
+                      <button type="submit" name="RETURN_BOOK" class="btn btn-sm btn-outline-warning">Mark Returned</button>
+                    </form>
+                  </td>
+                </tr>
+                              <tr>
+                  <td><span class="badge bg-light text-dark border">202132033</span></td>
+                  <td class="fw-medium">Tahsin Tahiyat</td>
+                  <td>Civil</td>
+                  <td>12345678</td>
+                  <td>Thousand Splendid Suns</td>
+                  <td>2022-05-18</td>
+                  <td>2022-06-18</td>
+                  <td class="text-end">
+                    <form method="post" action="#" onsubmit="event.preventDefault(); alert('GitHub Pages Static Preview: Form UI validated! For live database persistence, run the PHP/SQLite app locally or on Render.');" style="display:inline;">
+                      <input type="hidden" name="ISBN" value="12345678">
+                      <button type="submit" name="RETURN_BOOK" class="btn btn-sm btn-outline-warning">Mark Returned</button>
+                    </form>
+                  </td>
+                </tr>
+                              <tr>
+                  <td><span class="badge bg-light text-dark border">202014025</span></td>
+                  <td class="fw-medium">Maliha Zerin</td>
+                  <td>CSE</td>
+                  <td>13435</td>
+                  <td>Captain</td>
+                  <td>2022-06-01</td>
+                  <td>2022-07-01</td>
+                  <td class="text-end">
+                    <form method="post" action="#" onsubmit="event.preventDefault(); alert('GitHub Pages Static Preview: Form UI validated! For live database persistence, run the PHP/SQLite app locally or on Render.');" style="display:inline;">
+                      <input type="hidden" name="ISBN" value="13435">
+                      <button type="submit" name="RETURN_BOOK" class="btn btn-sm btn-outline-warning">Mark Returned</button>
+                    </form>
+                  </td>
+                </tr>
+                                    </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="mrc-card mb-4">
+      <div class="mrc-card-header">
+        <h2 class="mrc-card-title">Student with Fine (5 BDT/day)</h2>
+        <span class="badge bg-danger-subtle text-danger-emphasis">6 overdue</span>
+      </div>
+      <div class="table-responsive">
+        <table class="table mrc-table">
+          <thead>
+            <tr>
+              <th>Student ID</th>
+              <th>Name</th>
+              <th>Book</th>
+              <th class="text-end">Fine (BDT)</th>
+            </tr>
+          </thead>
+          <tbody>
+                                          <tr>
+                  <td><span class="badge bg-light text-dark border">202119030</span></td>
+                  <td class="fw-medium">Sheraf Saheel</td>
+                  <td>The Notebook</td>
+                  <td class="text-end"><span class="fw-bold text-danger">8242 BDT</span></td>
+                </tr>
+                              <tr>
+                  <td><span class="badge bg-light text-dark border">202116008</span></td>
+                  <td class="fw-medium">Ilma Binte Maksud</td>
+                  <td>Lolita</td>
+                  <td class="text-end"><span class="fw-bold text-danger">8242 BDT</span></td>
+                </tr>
+                              <tr>
+                  <td><span class="badge bg-light text-dark border">201918021</span></td>
+                  <td class="fw-medium">Alif Khan</td>
+                  <td>The Night Swim</td>
+                  <td class="text-end"><span class="fw-bold text-danger">8232 BDT</span></td>
+                </tr>
+                              <tr>
+                  <td><span class="badge bg-light text-dark border">202115015</span></td>
+                  <td class="fw-medium">Maria Tabassum</td>
+                  <td>The Sun Down Motel</td>
+                  <td class="text-end"><span class="fw-bold text-danger">8182 BDT</span></td>
+                </tr>
+                              <tr>
+                  <td><span class="badge bg-light text-dark border">202132033</span></td>
+                  <td class="fw-medium">Tahsin Tahiyat</td>
+                  <td>Thousand Splendid Suns</td>
+                  <td class="text-end"><span class="fw-bold text-danger">8167 BDT</span></td>
+                </tr>
+                              <tr>
+                  <td><span class="badge bg-light text-dark border">202014025</span></td>
+                  <td class="fw-medium">Maliha Zerin</td>
+                  <td>Captain</td>
+                  <td class="text-end"><span class="fw-bold text-danger">8102 BDT</span></td>
+                </tr>
+                                    </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="mrc-card mb-4">
+      <div class="mrc-card-header">
+        <h2 class="mrc-card-title">Issue Demanded by Students</h2>
+        <span class="badge bg-warning-subtle text-warning-emphasis">1 pending</span>
+      </div>
+      <div class="table-responsive">
+        <table class="table mrc-table">
+          <thead>
+            <tr>
+              <th>Student ID</th>
+              <th>Name</th>
+              <th>Department</th>
+              <th>Level</th>
+              <th>ISBN No.</th>
+              <th>Book Title</th>
+              <th class="text-end">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+                                          <tr>
+                  <td><span class="badge bg-light text-dark border">202015060</span></td>
+                  <td class="fw-medium">Samiul Hasan</td>
+                  <td>Aero</td>
+                  <td>3</td>
+                  <td>5</td>
+                  <td>Step Away From The Screen</td>
+                  <td class="text-end">
+                    <form method="post" action="#" onsubmit="event.preventDefault(); alert('GitHub Pages Static Preview: Form UI validated! For live database persistence, run the PHP/SQLite app locally or on Render.');" style="display:inline;">
+                      <input type="hidden" name="Std_ID" value="202015060">
+                      <input type="hidden" name="ISBN" value="5">
+                      <button type="submit" name="SUBMIT" class="btn btn-sm btn-success">Grant Issue</button>
+                    </form>
+                  </td>
+                </tr>
+                                    </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="mrc-card mrc-form-card">
+      <div class="mrc-card-header">
+        <h2 class="mrc-card-title">Grant Issue Manually</h2>
+      </div>
+      <div class="mrc-card-body">
+        <form method="post" action="#" onsubmit="event.preventDefault(); alert('GitHub Pages Static Preview: Form UI validated! For live database persistence, run the PHP/SQLite app locally or on Render.');">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="grant_std_id" class="form-label">Student ID</label>
+              <input type="text" id="grant_std_id" name="Std_ID" class="form-control" placeholder="e.g. 202132033" required>
+            </div>
+            <div class="col-md-6">
+              <label for="grant_isbn" class="form-label">ISBN No.</label>
+              <input type="text" id="grant_isbn" name="ISBN" class="form-control" placeholder="Enter Book ISBN" required>
+            </div>
+          </div>
+          <div class="d-flex justify-content-end mt-3">
+            <button class="btn btn-mrc px-4" name="SUBMIT" type="submit">Grant Book Issue</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="mrc-footer">
+  <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
+    <div>
+      <strong class="text-dark">MIST Reader's Club</strong>
+      <span class="ms-2">Read more books, widen your knowledge.</span>
+    </div>
+    <div>&copy; MIST CSE Department &middot; All Rights Reserved</div>
+  </div>
+</footer>
+<script src="../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

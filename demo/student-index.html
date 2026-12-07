@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard - MIST Reader&#039;s Club</title>
+  <link href="../assets/img/favicon.png" rel="icon">
+  <link href="../assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="../assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="../assets/css/minimal.css" rel="stylesheet">
+</head>
+<body class="mrc-body">
+<div style="background:#0f172a;color:#e2e8f0;font-size:12px;padding:6px 12px;text-align:center;"><strong>Static Frontend Preview (GitHub Pages)</strong> &mdash; UI &amp; Navigation Demo &middot; <a href="https://github.com/SiddiquiMN/MIST_READER-S_CLUB_DBMS_project" style="color:#93c5fd;text-decoration:underline;" target="_blank" rel="noopener">View Source &amp; Live Setup on GitHub</a></div><header class="sticky-top">
+  <nav class="navbar navbar-expand-lg mrc-navbar">
+    <div class="container">
+      <a class="mrc-brand" href="student-index.html">
+        <img src="../assets/img/MIST_Logo.png" alt="MIST Logo">
+        <span>MIST Reader's Club</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mrcNav" aria-controls="mrcNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mrcNav">
+                  <ul class="navbar-nav me-auto ms-lg-4 gap-lg-1">
+            <li class="nav-item"><a class="nav-link active" href="student-index.html">Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link" href="student-profile.html">My Profile &amp; Fines</a></li>
+            <li class="nav-item"><a class="nav-link" href="available-books.html">Available Books</a></li>
+          </ul>
+          <div class="d-flex align-items-center gap-3 mt-2 mt-lg-0">
+            <span class="text-muted small"><i class="bi bi-person-circle me-1"></i>Tahsin1</span>
+            <a class="btn btn-sm btn-outline-danger px-3" href="student-login.html">Log Out</a>
+          </div>
+              </div>
+    </div>
+  </nav>
+</header>
+    <main class="mrc-main">
+  <div class="container">
+    <div class="mrc-page-header">
+      <h1 class="mrc-page-title">Welcome, Tahsin1</h1>
+      <p class="mrc-page-subtitle">Manage your borrowed books, check overdue fines, and browse the library catalog.</p>
+    </div>
+
+    <div class="row g-3 mb-4">
+      <div class="col-md-4">
+        <div class="mrc-stat-card">
+          <div class="mrc-stat-label">Books Currently Borrowed</div>
+          <div class="mrc-stat-value">1</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="mrc-stat-card">
+          <div class="mrc-stat-label">Pending Fine</div>
+          <div class="mrc-stat-value text-danger">8167 BDT</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="mrc-stat-card">
+          <div class="mrc-stat-label">Available Books</div>
+          <div class="mrc-stat-value text-primary">4</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-md-6">
+        <div class="mrc-card h-100">
+          <div class="mrc-card-body d-flex flex-column justify-content-between">
+            <div>
+              <h5 class="fw-bold mb-2"><i class="bi bi-book me-2 text-primary"></i>Browse Available Books</h5>
+              <p class="text-muted small">View all currently available books in the club library and submit an issue request in one click.</p>
+            </div>
+            <div>
+              <a href="available-books.html" class="btn btn-mrc btn-sm px-3">View Available Books</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="mrc-card h-100">
+          <div class="mrc-card-body d-flex flex-column justify-content-between">
+            <div>
+              <h5 class="fw-bold mb-2"><i class="bi bi-person-lines-fill me-2 text-primary"></i>My Profile &amp; Borrowed Books</h5>
+              <p class="text-muted small">Check your personal details, issue/return dates, and any overdue fines.</p>
+            </div>
+            <div>
+              <a href="student-profile.html" class="btn btn-outline-secondary btn-sm px-3">Open Profile</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="mrc-footer">
+  <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
+    <div>
+      <strong class="text-dark">MIST Reader's Club</strong>
+      <span class="ms-2">Read more books, widen your knowledge.</span>
+    </div>
+    <div>&copy; MIST CSE Department &middot; All Rights Reserved</div>
+  </div>
+</footer>
+<script src="../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

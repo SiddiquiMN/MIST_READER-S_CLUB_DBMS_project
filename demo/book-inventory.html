@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Inventory - MIST Reader&#039;s Club</title>
+  <link href="../assets/img/favicon.png" rel="icon">
+  <link href="../assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="../assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="../assets/css/minimal.css" rel="stylesheet">
+</head>
+<body class="mrc-body">
+<div style="background:#0f172a;color:#e2e8f0;font-size:12px;padding:6px 12px;text-align:center;"><strong>Static Frontend Preview (GitHub Pages)</strong> &mdash; UI &amp; Navigation Demo &middot; <a href="https://github.com/SiddiquiMN/MIST_READER-S_CLUB_DBMS_project" style="color:#93c5fd;text-decoration:underline;" target="_blank" rel="noopener">View Source &amp; Live Setup on GitHub</a></div><header class="sticky-top">
+  <nav class="navbar navbar-expand-lg mrc-navbar">
+    <div class="container">
+      <a class="mrc-brand" href="admin-index.html">
+        <img src="../assets/img/MIST_Logo.png" alt="MIST Logo">
+        <span>MIST Reader's Club</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mrcNav" aria-controls="mrcNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mrcNav">
+                  <ul class="navbar-nav me-auto ms-lg-4 gap-lg-1">
+            <li class="nav-item"><a class="nav-link" href="admin-index.html">Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link" href="add-books.html">Add Books</a></li>
+            <li class="nav-item"><a class="nav-link active" href="book-inventory.html">Book Inventory</a></li>
+            <li class="nav-item"><a class="nav-link" href="book-status.html">Book Status</a></li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Expenditure &amp; Fund</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="view-fund.html">View Fund</a></li>
+                <li><a class="dropdown-item" href="fund-entry.html">Fund Entry</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="monthly-expense.html">Monthly Expense</a></li>
+                <li><a class="dropdown-item" href="event-expense.html">Event Expense</a></li>
+                <li><a class="dropdown-item" href="expense-entry.html">Expense Entry</a></li>
+              </ul>
+            </li>
+          </ul>
+          <div class="d-flex align-items-center gap-3 mt-2 mt-lg-0">
+            <span class="badge bg-primary-subtle text-primary-emphasis px-2 py-1"><i class="bi bi-shield-check me-1"></i>Sowmik21</span>
+            <a class="btn btn-sm btn-outline-danger px-3" href="admin-login.html">Log Out</a>
+          </div>
+              </div>
+    </div>
+  </nav>
+</header>
+    <main class="mrc-main">
+  <div class="container">
+    <div class="mrc-page-header d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2">
+      <div>
+        <h1 class="mrc-page-title">Book Inventory Details (Available Books)</h1>
+        <p class="mrc-page-subtitle">All books currently available on the library shelves.</p>
+      </div>
+      <a href="add-books.html" class="btn btn-mrc btn-sm px-3"><i class="bi bi-plus-lg me-1"></i>Add Book</a>
+    </div>
+
+    <div class="mrc-card">
+      <div class="table-responsive">
+        <table class="table mrc-table">
+          <thead>
+            <tr>
+              <th>ISBN</th>
+              <th>Book Title</th>
+              <th>Author(s)</th>
+              <th>Publisher</th>
+              <th>Genre</th>
+              <th>Edition</th>
+              <th>Donated By</th>
+            </tr>
+          </thead>
+          <tbody>
+                                          <tr>
+                  <td><span class="badge bg-light text-dark border">6</span></td>
+                  <td class="fw-medium">Captain Nash</td>
+                  <td>Captain Nash</td>
+                  <td>Captain Nash</td>
+                  <td>HUM</td>
+                  <td>3rd</td>
+                  <td>Rayhan Ferdous Faisal</td>
+                </tr>
+                              <tr>
+                  <td><span class="badge bg-light text-dark border">3</span></td>
+                  <td class="fw-medium">Kayanath</td>
+                  <td>Captain Nash, Easin Arafat, Khaled Hasan Irfan</td>
+                  <td>Easin Arafat</td>
+                  <td>HUM</td>
+                  <td>3rd</td>
+                  <td>Rayhan Ferdous Faisal</td>
+                </tr>
+                              <tr>
+                  <td><span class="badge bg-light text-dark border">4</span></td>
+                  <td class="fw-medium">Mazdoor</td>
+                  <td>Khaled Hasan</td>
+                  <td>Khaled Hasan</td>
+                  <td>HUM</td>
+                  <td>3rd</td>
+                  <td>Rayhan Ferdous Faisal</td>
+                </tr>
+                              <tr>
+                  <td><span class="badge bg-light text-dark border">5</span></td>
+                  <td class="fw-medium">Step Away From The Screen</td>
+                  <td>Sajid Hossain</td>
+                  <td>Sajid Hossain</td>
+                  <td>Life Lesson</td>
+                  <td>2nd</td>
+                  <td>Readers Club</td>
+                </tr>
+                                    </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="mrc-footer">
+  <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
+    <div>
+      <strong class="text-dark">MIST Reader's Club</strong>
+      <span class="ms-2">Read more books, widen your knowledge.</span>
+    </div>
+    <div>&copy; MIST CSE Department &middot; All Rights Reserved</div>
+  </div>
+</footer>
+<script src="../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

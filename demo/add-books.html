@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Books - MIST Reader&#039;s Club</title>
+  <link href="../assets/img/favicon.png" rel="icon">
+  <link href="../assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="../assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="../assets/css/minimal.css" rel="stylesheet">
+</head>
+<body class="mrc-body">
+<div style="background:#0f172a;color:#e2e8f0;font-size:12px;padding:6px 12px;text-align:center;"><strong>Static Frontend Preview (GitHub Pages)</strong> &mdash; UI &amp; Navigation Demo &middot; <a href="https://github.com/SiddiquiMN/MIST_READER-S_CLUB_DBMS_project" style="color:#93c5fd;text-decoration:underline;" target="_blank" rel="noopener">View Source &amp; Live Setup on GitHub</a></div><header class="sticky-top">
+  <nav class="navbar navbar-expand-lg mrc-navbar">
+    <div class="container">
+      <a class="mrc-brand" href="admin-index.html">
+        <img src="../assets/img/MIST_Logo.png" alt="MIST Logo">
+        <span>MIST Reader's Club</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mrcNav" aria-controls="mrcNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mrcNav">
+                  <ul class="navbar-nav me-auto ms-lg-4 gap-lg-1">
+            <li class="nav-item"><a class="nav-link" href="admin-index.html">Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link active" href="add-books.html">Add Books</a></li>
+            <li class="nav-item"><a class="nav-link" href="book-inventory.html">Book Inventory</a></li>
+            <li class="nav-item"><a class="nav-link" href="book-status.html">Book Status</a></li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Expenditure &amp; Fund</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="view-fund.html">View Fund</a></li>
+                <li><a class="dropdown-item" href="fund-entry.html">Fund Entry</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="monthly-expense.html">Monthly Expense</a></li>
+                <li><a class="dropdown-item" href="event-expense.html">Event Expense</a></li>
+                <li><a class="dropdown-item" href="expense-entry.html">Expense Entry</a></li>
+              </ul>
+            </li>
+          </ul>
+          <div class="d-flex align-items-center gap-3 mt-2 mt-lg-0">
+            <span class="badge bg-primary-subtle text-primary-emphasis px-2 py-1"><i class="bi bi-shield-check me-1"></i>Sowmik21</span>
+            <a class="btn btn-sm btn-outline-danger px-3" href="admin-login.html">Log Out</a>
+          </div>
+              </div>
+    </div>
+  </nav>
+</header>
+    <main class="mrc-main">
+  <div class="container">
+    <div class="mrc-card mrc-form-card">
+      <div class="mrc-card-header">
+        <div>
+          <h1 class="mrc-card-title fs-5">Books information</h1>
+          <p class="text-muted small mb-0">Add a new book to the MIST Reader's Club library catalog.</p>
+        </div>
+        <a href="book-inventory.html" class="btn btn-sm btn-outline-secondary">View Inventory</a>
+      </div>
+      <div class="mrc-card-body">
+        <form method="post" action="#" onsubmit="event.preventDefault(); alert('GitHub Pages Static Preview: Form UI validated! For live database persistence, run the PHP/SQLite app locally or on Render.');">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="ISBN_no" class="form-label">ISBN No.</label>
+              <input type="text" id="ISBN_no" name="ISBN_no" class="form-control" placeholder="e.g. 9780140449136" required>
+            </div>
+            <div class="col-md-6">
+              <label for="Title" class="form-label">Book Title</label>
+              <input type="text" id="Title" name="Title" class="form-control" placeholder="Enter book title" required>
+            </div>
+            <div class="col-md-4">
+              <label for="Genre" class="form-label">Genre</label>
+              <input type="text" id="Genre" name="Genre" class="form-control" placeholder="e.g. Fiction">
+            </div>
+            <div class="col-md-4">
+              <label for="Author" class="form-label">Author</label>
+              <input type="text" id="Author" name="Author" class="form-control" placeholder="Author name">
+            </div>
+            <div class="col-md-4">
+              <label for="Publications" class="form-label">Publications</label>
+              <input type="text" id="Publications" name="Publications" class="form-control" placeholder="Publisher">
+            </div>
+            <div class="col-md-6">
+              <label for="Edition" class="form-label">Edition</label>
+              <input type="text" id="Edition" name="Edition" class="form-control" placeholder="e.g. 1st, 2nd">
+            </div>
+            <div class="col-md-6">
+              <label for="Donated_By" class="form-label">Donated By</label>
+              <input type="text" id="Donated_By" name="Donated_By" class="form-control" placeholder="Donor or Club Purchase">
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-end mt-4">
+            <button class="btn btn-mrc px-4" name="save" type="submit">Add Book</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="mrc-footer">
+  <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
+    <div>
+      <strong class="text-dark">MIST Reader's Club</strong>
+      <span class="ms-2">Read more books, widen your knowledge.</span>
+    </div>
+    <div>&copy; MIST CSE Department &middot; All Rights Reserved</div>
+  </div>
+</footer>
+<script src="../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

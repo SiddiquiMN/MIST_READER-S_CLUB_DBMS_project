@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense Entry - MIST Reader&#039;s Club</title>
+  <link href="../assets/img/favicon.png" rel="icon">
+  <link href="../assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="../assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="../assets/css/minimal.css" rel="stylesheet">
+</head>
+<body class="mrc-body">
+<div style="background:#0f172a;color:#e2e8f0;font-size:12px;padding:6px 12px;text-align:center;"><strong>Static Frontend Preview (GitHub Pages)</strong> &mdash; UI &amp; Navigation Demo &middot; <a href="https://github.com/SiddiquiMN/MIST_READER-S_CLUB_DBMS_project" style="color:#93c5fd;text-decoration:underline;" target="_blank" rel="noopener">View Source &amp; Live Setup on GitHub</a></div><header class="sticky-top">
+  <nav class="navbar navbar-expand-lg mrc-navbar">
+    <div class="container">
+      <a class="mrc-brand" href="admin-index.html">
+        <img src="../assets/img/MIST_Logo.png" alt="MIST Logo">
+        <span>MIST Reader's Club</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mrcNav" aria-controls="mrcNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mrcNav">
+                  <ul class="navbar-nav me-auto ms-lg-4 gap-lg-1">
+            <li class="nav-item"><a class="nav-link" href="admin-index.html">Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link" href="add-books.html">Add Books</a></li>
+            <li class="nav-item"><a class="nav-link" href="book-inventory.html">Book Inventory</a></li>
+            <li class="nav-item"><a class="nav-link" href="book-status.html">Book Status</a></li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Expenditure &amp; Fund</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="view-fund.html">View Fund</a></li>
+                <li><a class="dropdown-item" href="fund-entry.html">Fund Entry</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="monthly-expense.html">Monthly Expense</a></li>
+                <li><a class="dropdown-item" href="event-expense.html">Event Expense</a></li>
+                <li><a class="dropdown-item" href="expense-entry.html">Expense Entry</a></li>
+              </ul>
+            </li>
+          </ul>
+          <div class="d-flex align-items-center gap-3 mt-2 mt-lg-0">
+            <span class="badge bg-primary-subtle text-primary-emphasis px-2 py-1"><i class="bi bi-shield-check me-1"></i>Sowmik21</span>
+            <a class="btn btn-sm btn-outline-danger px-3" href="admin-login.html">Log Out</a>
+          </div>
+              </div>
+    </div>
+  </nav>
+</header>
+    <main class="mrc-main">
+  <div class="container">
+    <div class="mrc-card mrc-form-card">
+      <div class="mrc-card-header">
+        <div>
+          <h1 class="mrc-card-title fs-5">Expense Entry</h1>
+          <p class="text-muted small mb-0">Click a category section below to open its form fields and record an expenditure.</p>
+        </div>
+        <a href="monthly-expense.html" class="btn btn-sm btn-outline-secondary">Monthly Expense</a>
+      </div>
+      <div class="mrc-card-body">
+        <form method="post" action="#" onsubmit="event.preventDefault(); alert('GitHub Pages Static Preview: Form UI validated! For live database persistence, run the PHP/SQLite app locally or on Render.');">
+          <div class="row g-3 mb-4">
+            <div class="col-md-6">
+              <label for="Date2" class="form-label">Expense Date</label>
+              <input type="date" id="Date2" name="Date2" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+              <label for="Amount" class="form-label">Amount (BDT)</label>
+              <input type="number" step="0.01" min="1" id="Amount" name="Amount" class="form-control" placeholder="Enter amount" required>
+            </div>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-md-4">
+              <div class="border rounded-3 p-3 h-100" id="card_event" style="cursor:pointer;" onclick="openSection('mycode', 'card_event', event)">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <span class="fw-semibold">Event Expense</span>
+                  <i class="bi bi-chevron-down text-muted"></i>
+                </div>
+                <div class="text-muted small mb-2">Click section to enter event expense</div>
+                <div id="mycode" style="display:none;" onclick="event.stopPropagation()">
+                  <div class="mb-2 mt-2">
+                    <select name="Event_ID" class="form-select form-select-sm" aria-label="Event ID">
+                      <option value="">Select Event</option>
+                                              <option value="202201">202201 - Inaugration Ceremony</option>
+                                              <option value="202202">202202 - Book Reading Competition</option>
+                                              <option value="202203">202203 - Intra Department Quiz Competition-2022</option>
+                                          </select>
+                  </div>
+                  <div class="mb-2">
+                    <input type="text" name="Expense_Category" class="form-control form-control-sm" placeholder="Expense Category">
+                  </div>
+                  <div>
+                    <input type="text" name="Sponsor_Name" class="form-control form-control-sm" placeholder="Sponsor Name">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="border rounded-3 p-3 h-100" id="card_books" style="cursor:pointer;" onclick="openSection('mycode1', 'card_books', event)">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <span class="fw-semibold">Book Purchased</span>
+                  <i class="bi bi-chevron-down text-muted"></i>
+                </div>
+                <div class="text-muted small mb-2">Click section to enter book quantity</div>
+                <div id="mycode1" style="display:none;" onclick="event.stopPropagation()">
+                  <div class="mt-2">
+                    <input type="number" min="1" name="Book_Quantity" class="form-control form-control-sm" placeholder="Book Quantity">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="border rounded-3 p-3 h-100" id="card_others" style="cursor:pointer;" onclick="openSection('mycode2', 'card_others', event)">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <span class="fw-semibold">Others</span>
+                  <i class="bi bi-chevron-down text-muted"></i>
+                </div>
+                <div class="text-muted small mb-2">Click section to enter other category</div>
+                <div id="mycode2" style="display:none;" onclick="event.stopPropagation()">
+                  <div class="mt-2">
+                    <input type="text" name="Category" class="form-control form-control-sm" placeholder="Category (e.g. Maintenance)">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-end mt-4">
+            <button class="btn btn-mrc px-4" name="HIT" type="submit">Save Expense</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</main>
+<script>
+function openSection(sectionId, cardId) {
+  var el = document.getElementById(sectionId);
+  var card = document.getElementById(cardId);
+  var isOpen = el.style.display === 'block';
+  el.style.display = isOpen ? 'none' : 'block';
+  card.classList.toggle('border-primary', !isOpen);
+  if (isOpen) {
+    el.querySelectorAll('input, select').forEach(function(field) {
+      field.value = '';
+    });
+  }
+}
+</script>
+<footer class="mrc-footer">
+  <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
+    <div>
+      <strong class="text-dark">MIST Reader's Club</strong>
+      <span class="ms-2">Read more books, widen your knowledge.</span>
+    </div>
+    <div>&copy; MIST CSE Department &middot; All Rights Reserved</div>
+  </div>
+</footer>
+<script src="../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

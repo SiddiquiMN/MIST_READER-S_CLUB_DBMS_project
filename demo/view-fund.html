@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>View Fund - MIST Reader&#039;s Club</title>
+  <link href="../assets/img/favicon.png" rel="icon">
+  <link href="../assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="../assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="../assets/css/minimal.css" rel="stylesheet">
+</head>
+<body class="mrc-body">
+<div style="background:#0f172a;color:#e2e8f0;font-size:12px;padding:6px 12px;text-align:center;"><strong>Static Frontend Preview (GitHub Pages)</strong> &mdash; UI &amp; Navigation Demo &middot; <a href="https://github.com/SiddiquiMN/MIST_READER-S_CLUB_DBMS_project" style="color:#93c5fd;text-decoration:underline;" target="_blank" rel="noopener">View Source &amp; Live Setup on GitHub</a></div><header class="sticky-top">
+  <nav class="navbar navbar-expand-lg mrc-navbar">
+    <div class="container">
+      <a class="mrc-brand" href="admin-index.html">
+        <img src="../assets/img/MIST_Logo.png" alt="MIST Logo">
+        <span>MIST Reader's Club</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mrcNav" aria-controls="mrcNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mrcNav">
+                  <ul class="navbar-nav me-auto ms-lg-4 gap-lg-1">
+            <li class="nav-item"><a class="nav-link" href="admin-index.html">Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link" href="add-books.html">Add Books</a></li>
+            <li class="nav-item"><a class="nav-link" href="book-inventory.html">Book Inventory</a></li>
+            <li class="nav-item"><a class="nav-link" href="book-status.html">Book Status</a></li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Expenditure &amp; Fund</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="view-fund.html">View Fund</a></li>
+                <li><a class="dropdown-item" href="fund-entry.html">Fund Entry</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="monthly-expense.html">Monthly Expense</a></li>
+                <li><a class="dropdown-item" href="event-expense.html">Event Expense</a></li>
+                <li><a class="dropdown-item" href="expense-entry.html">Expense Entry</a></li>
+              </ul>
+            </li>
+          </ul>
+          <div class="d-flex align-items-center gap-3 mt-2 mt-lg-0">
+            <span class="badge bg-primary-subtle text-primary-emphasis px-2 py-1"><i class="bi bi-shield-check me-1"></i>Sowmik21</span>
+            <a class="btn btn-sm btn-outline-danger px-3" href="admin-login.html">Log Out</a>
+          </div>
+              </div>
+    </div>
+  </nav>
+</header>
+    <main class="mrc-main">
+  <div class="container">
+    <div class="mrc-page-header d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2">
+      <div>
+        <h1 class="mrc-page-title">Fund View</h1>
+        <p class="mrc-page-subtitle">Overview of club funds, total expenditure, and remaining balance.</p>
+      </div>
+      <a href="fund-entry.html" class="btn btn-mrc btn-sm px-3"><i class="bi bi-plus-lg me-1"></i>Add Fund Entry</a>
+    </div>
+
+    <div class="row g-3 mb-4">
+      <div class="col-md-4">
+        <div class="mrc-stat-card">
+          <div class="mrc-stat-label">Total Fund</div>
+          <div class="mrc-stat-value text-success">50,500.00 BDT</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="mrc-stat-card">
+          <div class="mrc-stat-label">Total Expense</div>
+          <div class="mrc-stat-value text-danger">32,700.00 BDT</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="mrc-stat-card">
+          <div class="mrc-stat-label">Remaining Balance</div>
+          <div class="mrc-stat-value text-primary">17,800.00 BDT</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mrc-card">
+      <div class="mrc-card-header">
+        <h2 class="mrc-card-title">Fund Transactions</h2>
+      </div>
+      <div class="table-responsive">
+        <table class="table mrc-table">
+          <thead>
+            <tr>
+              <th>Fund ID</th>
+              <th>Source</th>
+              <th>Transaction Date</th>
+              <th class="text-end">Amount (BDT)</th>
+            </tr>
+          </thead>
+          <tbody>
+                                          <tr>
+                  <td><span class="badge bg-light text-dark border">#1003</span></td>
+                  <td class="fw-medium">Alumni Donation</td>
+                  <td>2022-07-01</td>
+                  <td class="text-end fw-semibold text-success">5,000.00</td>
+                </tr>
+                              <tr>
+                  <td><span class="badge bg-light text-dark border">#1002</span></td>
+                  <td class="fw-medium">Member Registration Fees</td>
+                  <td>2022-06-08</td>
+                  <td class="text-end fw-semibold text-success">8,500.00</td>
+                </tr>
+                              <tr>
+                  <td><span class="badge bg-light text-dark border">#1001</span></td>
+                  <td class="fw-medium">Book Fair Sponsorship</td>
+                  <td>2022-05-15</td>
+                  <td class="text-end fw-semibold text-success">12,000.00</td>
+                </tr>
+                              <tr>
+                  <td><span class="badge bg-light text-dark border">#1000</span></td>
+                  <td class="fw-medium">MIST Annual Grant</td>
+                  <td>2022-01-10</td>
+                  <td class="text-end fw-semibold text-success">25,000.00</td>
+                </tr>
+                                    </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="mrc-footer">
+  <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
+    <div>
+      <strong class="text-dark">MIST Reader's Club</strong>
+      <span class="ms-2">Read more books, widen your knowledge.</span>
+    </div>
+    <div>&copy; MIST CSE Department &middot; All Rights Reserved</div>
+  </div>
+</footer>
+<script src="../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

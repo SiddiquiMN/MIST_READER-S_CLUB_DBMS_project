@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monthly Expense - MIST Reader&#039;s Club</title>
+  <link href="../assets/img/favicon.png" rel="icon">
+  <link href="../assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="../assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="../assets/css/minimal.css" rel="stylesheet">
+</head>
+<body class="mrc-body">
+<div style="background:#0f172a;color:#e2e8f0;font-size:12px;padding:6px 12px;text-align:center;"><strong>Static Frontend Preview (GitHub Pages)</strong> &mdash; UI &amp; Navigation Demo &middot; <a href="https://github.com/SiddiquiMN/MIST_READER-S_CLUB_DBMS_project" style="color:#93c5fd;text-decoration:underline;" target="_blank" rel="noopener">View Source &amp; Live Setup on GitHub</a></div><header class="sticky-top">
+  <nav class="navbar navbar-expand-lg mrc-navbar">
+    <div class="container">
+      <a class="mrc-brand" href="admin-index.html">
+        <img src="../assets/img/MIST_Logo.png" alt="MIST Logo">
+        <span>MIST Reader's Club</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mrcNav" aria-controls="mrcNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mrcNav">
+                  <ul class="navbar-nav me-auto ms-lg-4 gap-lg-1">
+            <li class="nav-item"><a class="nav-link" href="admin-index.html">Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link" href="add-books.html">Add Books</a></li>
+            <li class="nav-item"><a class="nav-link" href="book-inventory.html">Book Inventory</a></li>
+            <li class="nav-item"><a class="nav-link" href="book-status.html">Book Status</a></li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Expenditure &amp; Fund</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="view-fund.html">View Fund</a></li>
+                <li><a class="dropdown-item" href="fund-entry.html">Fund Entry</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="monthly-expense.html">Monthly Expense</a></li>
+                <li><a class="dropdown-item" href="event-expense.html">Event Expense</a></li>
+                <li><a class="dropdown-item" href="expense-entry.html">Expense Entry</a></li>
+              </ul>
+            </li>
+          </ul>
+          <div class="d-flex align-items-center gap-3 mt-2 mt-lg-0">
+            <span class="badge bg-primary-subtle text-primary-emphasis px-2 py-1"><i class="bi bi-shield-check me-1"></i>Sowmik21</span>
+            <a class="btn btn-sm btn-outline-danger px-3" href="admin-login.html">Log Out</a>
+          </div>
+              </div>
+    </div>
+  </nav>
+</header>
+    <main class="mrc-main">
+  <div class="container">
+    <div class="mrc-page-header d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2">
+      <div>
+        <h1 class="mrc-page-title">Monthly Expense Summary</h1>
+        <p class="mrc-page-subtitle">Review aggregated monthly expenditures and inspect detailed breakdowns by category.</p>
+      </div>
+      <a href="expense-entry.html" class="btn btn-mrc btn-sm px-3"><i class="bi bi-plus-lg me-1"></i>New Expense</a>
+    </div>
+
+    <div class="mrc-card mb-4">
+      <div class="mrc-card-header">
+        <h2 class="mrc-card-title">Monthly Totals</h2>
+      </div>
+      <div class="table-responsive">
+        <table class="table mrc-table">
+          <thead>
+            <tr>
+              <th>Month</th>
+              <th>Year</th>
+              <th class="text-end">Amount Spent (BDT)</th>
+            </tr>
+          </thead>
+          <tbody>
+                                          <tr>
+                  <td class="fw-medium">January</td>
+                  <td>2022</td>
+                  <td class="text-end fw-semibold">13,500.00</td>
+                </tr>
+                              <tr>
+                  <td class="fw-medium">July</td>
+                  <td>2022</td>
+                  <td class="text-end fw-semibold">1,200.00</td>
+                </tr>
+                              <tr>
+                  <td class="fw-medium">June</td>
+                  <td>2022</td>
+                  <td class="text-end fw-semibold">18,000.00</td>
+                </tr>
+                                    </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="mrc-card mb-4">
+      <div class="mrc-card-body">
+        <form action="#" onsubmit="event.preventDefault(); alert('GitHub Pages Static Preview: Form UI validated! For live database persistence, run the PHP/SQLite app locally or on Render.');" class="row g-2 align-items-end">
+          <div class="col-sm-8 col-md-5">
+            <label for="MonthSelect" class="form-label">Filter Breakdown by Month</label>
+            <select id="MonthSelect" name="Month" class="form-select" required>
+              <option value="" disabled >Choose month</option>
+                              <option value="January" selected>January</option>
+                              <option value="July" >July</option>
+                              <option value="June" >June</option>
+                          </select>
+          </div>
+          <div class="col-sm-4 col-md-3">
+            <button type="submit" name="submit" value="Submit" class="btn btn-mrc w-100">View Details</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+          <div class="mrc-card mb-4">
+        <div class="mrc-card-header">
+          <h2 class="mrc-card-title">Event Expenses for January</h2>
+        </div>
+        <div class="table-responsive">
+          <table class="table mrc-table">
+            <thead>
+              <tr>
+                <th>Entry #</th>
+                <th>Amount</th>
+                <th>Date</th>
+                <th>Month</th>
+                <th>Year</th>
+                <th>Event ID</th>
+                <th>Type</th>
+                <th>Sponsor Name</th>
+              </tr>
+            </thead>
+            <tbody>
+                                                <tr>
+                    <td>202203001</td>
+                    <td class="fw-semibold">6000</td>
+                    <td>1</td>
+                    <td>January</td>
+                    <td>2022</td>
+                    <td>202202</td>
+                    <td>Decoration</td>
+                    <td>MIST</td>
+                  </tr>
+                                  <tr>
+                    <td>202203002</td>
+                    <td class="fw-semibold">5000</td>
+                    <td>1</td>
+                    <td>January</td>
+                    <td>2022</td>
+                    <td>202202</td>
+                    <td>Logistics</td>
+                    <td>MIST Fund</td>
+                  </tr>
+                                          </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="mrc-card mb-4">
+        <div class="mrc-card-header">
+          <h2 class="mrc-card-title">Books Purchased for January</h2>
+        </div>
+        <div class="table-responsive">
+          <table class="table mrc-table">
+            <thead>
+              <tr>
+                <th>Entry #</th>
+                <th>Amount</th>
+                <th>Date</th>
+                <th>Month</th>
+                <th>Year</th>
+                <th>Books Quantity</th>
+              </tr>
+            </thead>
+            <tbody>
+                                                <tr>
+                    <td>202203006</td>
+                    <td class="fw-semibold">2500</td>
+                    <td>1</td>
+                    <td>January</td>
+                    <td>2022</td>
+                    <td>200</td>
+                  </tr>
+                                          </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="mrc-card">
+        <div class="mrc-card-header">
+          <h2 class="mrc-card-title">Other Expenses for January</h2>
+        </div>
+        <div class="table-responsive">
+          <table class="table mrc-table">
+            <thead>
+              <tr>
+                <th>Entry #</th>
+                <th>Amount</th>
+                <th>Date</th>
+                <th>Month</th>
+                <th>Year</th>
+                <th>Category</th>
+              </tr>
+            </thead>
+            <tbody>
+                              <tr><td colspan="6" class="text-center text-muted py-3">No other expenses for this month.</td></tr>
+                          </tbody>
+          </table>
+        </div>
+      </div>
+      </div>
+</main>
+<footer class="mrc-footer">
+  <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
+    <div>
+      <strong class="text-dark">MIST Reader's Club</strong>
+      <span class="ms-2">Read more books, widen your knowledge.</span>
+    </div>
+    <div>&copy; MIST CSE Department &middot; All Rights Reserved</div>
+  </div>
+</footer>
+<script src="../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
