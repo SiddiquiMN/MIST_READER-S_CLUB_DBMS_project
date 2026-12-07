@@ -51,12 +51,4 @@ Open `http://localhost:8080/index.php`.
 
 > **Database Auto-Setup:** The SQLite database (`database/mrc.sqlite`) is automatically created and seeded from `database/init.sql` on the very first request.
 
-## Live Deployment (Free / Zero-Config)
-
-1. Push the repository to GitHub.
-2. On **Render.com** (or **Koyeb** / **Railway** / **Fly.io**):
-   - Create a **New Web Service** connected to `SiddiquiMN/MIST_READER-S_CLUB_DBMS_project`.
-   - Select **Docker** as the runtime/environment (uses `Dockerfile` and `$PORT` automatically).
-   - Deploy and copy your live URL!
-
 *(Original Oracle 11g SQL scripts and ER/schema diagrams are preserved in `Backend Docs/`.)*
